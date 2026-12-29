@@ -122,8 +122,8 @@
     ],
     "chemistryEquation": "famiglia chimica ≠ modo di decadimento",
     "strategyQuestion": "Prova una domanda sul mazzo",
-    "betaMinus": "Ha un modo β− sulla carta?",
-    "betaPlus": "Ha un modo β+ sulla carta?",
+    "betaMinus": "È documentato un ramo β−?",
+    "betaPlus": "È documentato un ramo β+?",
     "shortHalfLife": "Ha emivita inferiore a un giorno?",
     "highZ": "Ha numero atomico Z > 20?",
     "yes": "Sì",
@@ -150,7 +150,7 @@
           "blocks": [
             {
               "title": "Un’identità nucleare",
-              "text": "Un radionuclide è un nuclide radioattivo. Il nome unisce elemento e numero di massa: K-40 è un isotopo del potassio con 40 nucleoni."
+              "text": "Un radionuclide è un nuclide radioattivo. Il nome unisce elemento e numero di massa: K-40 è un isotopo del potassio con 40 nucleoni. Il simbolo γ indica una riga nucleare documentata con intensità di almeno l’1% per decadimento. I fotoni di annichilazione sono esclusi. Rami β deboli possono essere presenti anche senza icona."
             },
             {
               "title": "Una proprietà alla volta",
@@ -290,7 +290,7 @@
           "blocks": [
             {
               "title": "Due situazioni distinte",
-              "text": "Nell’irraggiamento una persona o un oggetto riceve radiazioni ionizzanti. Nella contaminazione, materiale radioattivo è presente sulla superficie o all’interno."
+              "text": "Nell’irraggiamento una persona o un oggetto riceve radiazioni ionizzanti. Nella contaminazione, materiale radioattivo è presente sulla superficie o all’interno. Nelle condizioni autorizzate, irradiare un alimento per ridurre i microrganismi non lo rende radioattivo."
             },
             {
               "title": "Nessun trasferimento automatico",
@@ -400,7 +400,7 @@
           "blocks": [
             {
               "title": "Stati del nucleo figlio",
-              "text": "Un decadimento può popolare uno stato eccitato del figlio. La successiva diseccitazione può produrre γ o elettroni di conversione interna. Nella cattura elettronica, il riassetto atomico può produrre raggi X ed elettroni Auger."
+              "text": "Un decadimento può popolare uno stato eccitato del figlio. La successiva diseccitazione può produrre γ o elettroni di conversione interna. Nella cattura elettronica, il riassetto atomico può produrre raggi X ed elettroni Auger. Il simbolo γ indica una riga nucleare documentata con intensità di almeno l’1% per decadimento. I fotoni di annichilazione sono esclusi. Rami β deboli possono essere presenti anche senza icona."
             },
             {
               "title": "Annichilazione dopo il β+",
@@ -417,7 +417,7 @@
           "blocks": [
             {
               "title": "PET e SPECT",
-              "text": "La PET misura coppie di fotoni di annichilazione in coincidenza. La SPECT usa i fotoni γ emessi e la collimazione per ricostruire la distribuzione del tracciante."
+              "text": "La PET misura coppie di fotoni di annichilazione in coincidenza. La SPECT usa i fotoni γ emessi e la collimazione per ricostruire la distribuzione del tracciante. Il positrone è l’antiparticella dell’elettrone. Tra emissione e annichilazione percorre una distanza variabile che dipende dall’energia iniziale e dal mezzo. Questo spostamento limita la risoluzione spaziale della PET."
             },
             {
               "title": "Terapia: dove va l’energia?",

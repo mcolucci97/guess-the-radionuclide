@@ -122,9 +122,9 @@ test('Online deck ignores personal profiles and is compatible with the unchanged
 });
 test('Explorer prediction is before automation; automation only gives exposure',async()=>{
  const e=await engineFixture(),d=description(),prompt=e.answer(d);assert.equal(prompt.type,'prediction');
- assert.equal(e.profile.concepts['decay.beta_plus'].independentSuccesses,1);
+ assert.equal(e.profile.concepts['decay.beta_plus'].independentSuccesses,0);
  const result=e.submit(prompt,d.expectedIds);assert(result.correct);e.automatic(d);
- assert.equal(e.profile.concepts['decay.beta_plus'].independentSuccesses,1);
+ assert.equal(e.profile.concepts['decay.beta_plus'].independentSuccesses,0);
  assert.equal(e.profile.concepts['decay.beta_plus'].assistedSuccesses,1);
  assert.equal(e.match.budget.used,1);e.automatic(d);assert.equal(e.profile.concepts['decay.beta_plus'].assistedSuccesses,1);
 });
@@ -227,3 +227,4 @@ test('All nine correction targets have a diagnostic choice; generic mistakes can
  await e.flush();const restored=new LearningEngine({store:e.store});await restored.ready;
  assert.equal(restored.profile.concepts[concept].misconceptionCounts[id],3);
 });
+

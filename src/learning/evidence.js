@@ -23,12 +23,13 @@ export function updateEvidence(previous, event) {
     if(id)next.misconceptionCounts={...next.misconceptionCounts,[id]:(next.misconceptionCounts?.[id]||0)+1};
   }
   if (kind === 'assisted') next.assistedSuccesses++;
-  if (['spontaneous','retrieval','independent'].includes(kind)) {
+  if (kind === 'spontaneous') next.spontaneousUses++;
+  if (['retrieval','independent'].includes(kind)) {
     next.independentSuccesses++; next.lastIndependentSuccessAt = event.at;
-    if (kind === 'spontaneous') next.spontaneousUses++;
     if (kind === 'retrieval') next.retrievalSuccesses++;
   }
   return next;
 }
 // Internal ordinal evidence, never a user-facing mastery percentage.
 export const evidenceStrength = e => (e?.independentSuccesses || 0) * 3 + (e?.assistedSuccesses || 0);
+

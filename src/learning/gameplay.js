@@ -13,7 +13,8 @@ export function describeQuestion({query, cards, answer, level, language='it', re
 }
 export function propertyText(card, query, lang) {
   if (!card || !query) return '';
-  if (['halfLifeSeconds','meanLifeSeconds'].includes(query.property) || query.queryType==='timeOrder' || query.conceptId?.startsWith('time.')) return `T½ = ${Se(card.seconds,lang)}`;
+  if (query.property==='meanLifeSeconds') return `τ = T½ / ln 2 = ${Se(Number(card.seconds)/Math.LN2,lang)}`;
+  if (query.property==='halfLifeSeconds' || query.queryType==='timeOrder' || query.conceptId?.startsWith('time.')) return `T½ = ${Se(card.seconds,lang)}`;
   if (['Z','A','N'].includes(query.property)) return query.property==='N'?`N = A − Z = ${card.A} − ${card.Z} = ${card.A-card.Z}`:`${query.property} = ${card[query.property]}`;
   if (query.property==='meltingPointC') return `${card.element.mp} °C`;
   const result=Ge(card,query,lang);
@@ -22,3 +23,4 @@ export function propertyText(card, query, lang) {
 export function lensAllowed(query) {
   return query?.conceptId?.startsWith('chemistry.') || query?.property==='meltingPointC';
 }
+

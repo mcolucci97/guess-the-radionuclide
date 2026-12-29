@@ -51,7 +51,7 @@ try{
     }
     if(chapters[i].visual==='strategy'){
      assert((await p.locator('.tv3-split>b').innerText()).startsWith(String(be.length)));
-     const yes=be.filter(c=>c.modes.includes('beta-')).length;
+     const yes=be.filter(c=>c.nuclear.branches.some(branch=>branch.mode==='B-')).length;
      await p.locator('.tv3-answer-buttons button').first().click();assert.equal(await p.locator('.tv3-candidate-chips>span').count(),yes);
      await expect(p.locator('.tv3-answer-buttons button').nth(1)).toBeDisabled();await click(p,d.labels.reset);
      assert.equal(await p.locator('.tv3-candidate-chips>span').count(),be.length);
@@ -78,3 +78,4 @@ try{
  await offline.context().setOffline(true);await offline.reload();await click(offline,'English');await click(offline,all.en.learn);await offline.locator('[data-tutorial-choice="explorer"]').click();await click(offline,'Next →');await expect.poll(()=>offline.locator('img').evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);await click(offline,'Next →');await expect(offline.locator('[data-tutorial-chapter]')).toHaveAttribute('data-tutorial-chapter','transformations');checks.push('Offline reload: tutorial text, diagrams, stylesheet and visited artwork remain available');
  assert.deepEqual(errors,[]);const report={checks,passed:checks.length,pageErrors:errors};await fs.writeFile(reportDir+'/browser-results.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 }finally{await Promise.all(contexts.map(c=>c.close()));await browser.close();await new Promise(r=>server.close(r));}
+

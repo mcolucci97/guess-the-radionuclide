@@ -122,8 +122,8 @@
     ],
     "chemistryEquation": "famille chimique ≠ mode de désintégration",
     "strategyQuestion": "Essayez une question sur le jeu",
-    "betaMinus": "La carte indique-t-elle un mode β− ?",
-    "betaPlus": "La carte indique-t-elle un mode β+ ?",
+    "betaMinus": "Une branche β− est-elle documentée ?",
+    "betaPlus": "Une branche β+ est-elle documentée ?",
     "shortHalfLife": "Sa demi-vie est-elle inférieure à un jour ?",
     "highZ": "Son numéro atomique Z est-il > 20 ?",
     "yes": "Oui",
@@ -150,7 +150,7 @@
           "blocks": [
             {
               "title": "Une identité nucléaire",
-              "text": "Un radionucléide est un nucléide radioactif. Son nom associe élément et nombre de masse : K-40 est un isotope du potassium à 40 nucléons."
+              "text": "Un radionucléide est un nucléide radioactif. Son nom associe élément et nombre de masse : K-40 est un isotope du potassium à 40 nucléons. Le symbole γ indique une raie nucléaire documentée d’intensité au moins égale à 1 % par désintégration. Les photons d’annihilation sont exclus. Certaines branches β faibles n’ont pas d’icône."
             },
             {
               "title": "Une propriété à la fois",
@@ -290,7 +290,7 @@
           "blocks": [
             {
               "title": "Deux situations distinctes",
-              "text": "L’irradiation signifie qu’une personne ou un objet reçoit des rayonnements ionisants. La contamination signifie que de la matière radioactive est présente en surface ou à l’intérieur."
+              "text": "L’irradiation signifie qu’une personne ou un objet reçoit des rayonnements ionisants. La contamination signifie que de la matière radioactive est présente en surface ou à l’intérieur. Dans les conditions autorisées, irradier un aliment pour réduire les micro-organismes ne le rend pas radioactif."
             },
             {
               "title": "Aucun transfert automatique",
@@ -400,7 +400,7 @@
           "blocks": [
             {
               "title": "États du noyau fils",
-              "text": "Une désintégration peut peupler un état excité du fils. La désexcitation peut produire des γ ou des électrons de conversion interne. En capture électronique, la relaxation atomique peut produire des rayons X et des électrons Auger."
+              "text": "Une désintégration peut peupler un état excité du fils. La désexcitation peut produire des γ ou des électrons de conversion interne. En capture électronique, la relaxation atomique peut produire des rayons X et des électrons Auger. Le symbole γ indique une raie nucléaire documentée d’intensité au moins égale à 1 % par désintégration. Les photons d’annihilation sont exclus. Certaines branches β faibles n’ont pas d’icône."
             },
             {
               "title": "Annihilation après le β+",
@@ -417,7 +417,7 @@
           "blocks": [
             {
               "title": "TEP et TEMP",
-              "text": "La TEP mesure en coïncidence des paires de photons d’annihilation. La TEMP utilise les photons γ émis et la collimation pour reconstruire la distribution du traceur."
+              "text": "La TEP mesure en coïncidence des paires de photons d’annihilation. La TEMP utilise les photons γ émis et la collimation pour reconstruire la distribution du traceur. Le positon est l’antiparticule de l’électron. Avant son annihilation, il parcourt une distance variable qui dépend de son énergie initiale et du milieu. Ce déplacement limite la résolution spatiale de la TEP."
             },
             {
               "title": "Thérapie : où va l’énergie ?",

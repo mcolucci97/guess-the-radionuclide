@@ -52,8 +52,9 @@ test('Missing localized artwork resolves to neutral; missing all candidates is s
 });
 test('Strategy partitions use the remaining deck, including one-sided splits',()=>{
  for(const q of STRATEGIES){const yes=be.filter(c=>matchesStrategy(c,q)),no=be.filter(c=>!matchesStrategy(c,q));assert.equal(yes.length+no.length,be.length);assert(yes.length&&no.length);assert.equal(yes.filter(c=>matchesStrategy(c,q)).length,yes.length);assert.equal(yes.filter(c=>!matchesStrategy(c,q)).length,0);}
- assert.equal(matchesStrategy(xe['F-18'],'betaPlus'),true);assert.equal(matchesStrategy(xe['K-40'],'betaPlus'),false);
+ assert.equal(matchesStrategy(xe['F-18'],'betaPlus'),true);assert.equal(matchesStrategy(xe['K-40'],'betaPlus'),true);
 });
 test('Tutorial has no research transport, Firebase or gameplay mutation dependency',()=>{
  for(const file of fs.readdirSync('src/tutorial').filter(x=>/\.(jsx|js)$/.test(x))){const code=fs.readFileSync('src/tutorial/'+file,'utf8');assert(!/from\s+['"].*(?:firebase|researchTransport|useLearning|learning\/engine)/.test(code),file);assert(!/fetch\(|sendBeacon\(|localStorage\.(?:setItem|removeItem)/.test(code),file);}
 });
+

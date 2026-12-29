@@ -4,7 +4,22 @@ import {classify} from './semantic.js';
 import nuclear from '../data/nuclear-overlay.json' with {type:'json'};
 export * from './legacy.js';
 export const Te={...old.Te,'space.application':{...old.Te['space.application'],label:{it:'Ha applicazioni spaziali?',en:'Does it have space applications?',fr:'A-t-il des applications spatiales ?'}}};
-function displayModes(r,d){const map={A:['alpha'],'B-':['beta-'],'B+':['beta+'],EC:['ec'],'EC+B+':['ec','beta+'],IT:['it'],SF:['sf']};const modes=[...new Set(d.branches.filter(b=>b.percent>=1).flatMap(b=>b.mode==='EC+B+'&&d.ecBetaEvidence?.available?[...(d.ecBetaEvidence.electronCaptureIntensitySum>=1?['ec']:[]),...(d.ecBetaEvidence.positronIntensitySum>=1?['beta+']:[])]:map[b.mode]||[]))];if(r.modes.includes('gamma'))modes.push('gamma');return modes.length?modes:r.modes;}
+// The predicate concerns the filtered nuclear line list, excluding annihilation.
+export function documentedGamma(data) {
+ if(!Array.isArray(data?.gammaLines)) return null;
+ return data.gammaLines.some(line=>Number.isFinite(line.keV)&&line.intensityPercent>=1);
+}
+export function qe(audience='adult',level='base',lang='it'){
+ const suggestions=old.qe(audience,level,lang);
+ if(audience!=='adult'||level!=='expert')return suggestions;
+ const quantitative={
+  it:['Ha più di 30 neutroni?', 'Emivita maggiore di 2 x 10^3 anni?'],
+  en:['Does it have more than 30 neutrons?', 'Is its half-life greater than 1e3 years?'],
+  fr:['A-t-il plus de 30 neutrons ?', 'La période est-elle inférieure à 1,5 heures ?']
+ };
+ return [...suggestions.slice(0,3),...(quantitative[lang]||quantitative.en),...suggestions.slice(5)];
+}
+function displayModes(r,d){const map={A:['alpha'],'B-':['beta-'],'B+':['beta+'],EC:['ec'],'EC+B+':['ec','beta+'],IT:['it'],SF:['sf']};const modes=[...new Set(d.branches.filter(b=>b.percent>=1).flatMap(b=>b.mode==='EC+B+'&&d.ecBetaEvidence?.available?[...(d.ecBetaEvidence.electronCaptureIntensitySum>=1?['ec']:[]),...(d.ecBetaEvidence.positronIntensitySum>=1?['beta+']:[])]:map[b.mode]||[]))];if(documentedGamma(d))modes.push('gamma');return modes.length?modes:r.modes;}
 export const be=old.be.map(r=>({...r,modes:displayModes(r,nuclear[r.id]),seconds:nuclear[r.id].halfLifeSeconds,nuclear:nuclear[r.id],physics:{...r.physics,halfLifeSeconds:nuclear[r.id].halfLifeSeconds}}));
 export const xe=Object.fromEntries(be.map(r=>[r.id,r]));
 const numericProperties=['Z','A','N','halfLifeSeconds','meanLifeSeconds','meltingPointC','thermalNeutronCaptureBarn','principalGammaKeV'];
@@ -76,6 +91,11 @@ export function Ue(card,q,lang='it'){
  if(q?.type!=='parsed')return q||{type:'unknown'};
  if(!validQuery(q))return {type:'unsupported',reason:'invalid_query'};
  if(q.queryType==='numeric'&&q.property==='principalGammaKeV'){const v=card.nuclear?.gammaLines?.[0]?.keV;if(!Number.isFinite(v))return {type:'unsupported',reason:'missing_gamma_line'};const yes=({'<':v<q.value,'>':v>q.value,'<=':v<=q.value,'>=':v>=q.value,'==':v===q.value})[q.operator];return {type:'ok',yes:q.negated?!yes:yes,query:q,explanation:old.je(lang),confidence:1};}
+ if(q.queryType==='concept'&&q.conceptId==='physics.gamma'){
+  const found=documentedGamma(card.nuclear);
+  if(found===null)return {type:'unsupported',reason:'missing_gamma_data'};
+  return {type:'ok',yes:q.negated?!found:found,query:q,concept:q.conceptId,confidence:1,explanation:gammaLabel[lang]||gammaLabel.en};
+ }
  if(q.queryType==='range'){
   const lo=Ue(card,{...q,queryType:'numeric',operator:'>=',value:q.min,negated:false},lang),hi=Ue(card,{...q,queryType:'numeric',operator:'<=',value:q.max,negated:false},lang);
   if(lo.type!=='ok'||hi.type!=='ok')return {type:'unsupported',reason:'missing_data'};
@@ -89,7 +109,13 @@ export function Ue(card,q,lang='it'){
 }
 export const We=(card,text,lang='it')=>Ue(card,ze(text,lang),lang);
 export const Ge=(card,q,lang='it')=>Ue(card,q,lang);
+const gammaLabel={
+ it:'È documentata una riga γ nucleare con intensità ≥ 1% per decadimento? (Esclusa annichilazione)',
+ en:'Is a nuclear γ line documented with intensity ≥ 1% per decay? (Excluding annihilation)',
+ fr:'Une raie γ nucléaire est-elle documentée avec une intensité ≥ 1 % par désintégration ? (Hors annihilation)'
+};
 export function formatQuery(q,lang='it'){
+ if(q.conceptId==='physics.gamma')return (q.negated?({it:'NON ',en:'NOT ',fr:'NON '})[lang]:'')+gammaLabel[lang];
  const not={it:'NON: ',en:'NOT: ',fr:'NON : '};let s='';
  if(q.queryType==='concept')s=old.Te[q.conceptId]?.label[lang]||q.conceptId;
  else if(q.queryType==='text')s=({it:{nameStartsWith:'Il nome in italiano inizia con',nameEndsWith:'Il nome in italiano finisce con',symbolStartsWith:'Il simbolo inizia con'},en:{nameStartsWith:'The English name starts with',nameEndsWith:'The English name ends with',symbolStartsWith:'The symbol starts with'},fr:{nameStartsWith:'Le nom français commence par',nameEndsWith:'Le nom français finit par',symbolStartsWith:'Le symbole commence par'}})[q.language||lang][q.property]+' '+q.value.toUpperCase();
@@ -108,3 +134,4 @@ export function tt(){let failed=[];for(const [lang,id,text,answer,concept]of old
 
 export function Se(seconds,lang='it'){const y=Number(seconds)/31557600;for(const[scale,a,b]of[[1e9,'Ga','Gyr'],[1e6,'Ma','Myr'],[1e4,'ka','kyr']])if(y>=scale)return (y/(scale===1e4?1e3:scale)).toLocaleString(lang,{maximumSignificantDigits:3})+' '+(lang==='en'?b:a);return old.Se(Number(seconds),lang);}
 export const Xe=count=>old.Xe(count).map(card=>xe[card.id]);
+
