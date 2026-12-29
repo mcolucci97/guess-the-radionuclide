@@ -25,8 +25,23 @@ export function qe(audience='adult',level='base',lang='it'){
  };
  return [...suggestions.slice(0,3),...(quantitative[lang]||quantitative.en),...suggestions.slice(5)];
 }
-function displayModes(r,d){const map={A:['alpha'],'B-':['beta-'],'B+':['beta+'],EC:['ec'],'EC+B+':['ec','beta+'],IT:['it'],SF:['sf']};const modes=[...new Set(d.branches.filter(b=>b.percent>=1).flatMap(b=>b.mode==='EC+B+'&&d.ecBetaEvidence?.available?[...(d.ecBetaEvidence.electronCaptureIntensitySum>=1?['ec']:[]),...(d.ecBetaEvidence.positronIntensitySum>=1?['beta+']:[])]:map[b.mode]||[]))];if(documentedGamma(d))modes.push('gamma');return modes.length?modes:r.modes;}
-export const be=old.be.map(r=>({...r,modes:displayModes(r,nuclear[r.id]),seconds:nuclear[r.id].halfLifeSeconds,nuclear:nuclear[r.id],physics:{...r.physics,halfLifeSeconds:nuclear[r.id].halfLifeSeconds}}));
+function modesFor(d){
+ const map={A:'alpha','B-':'beta-','B+':'beta+',EC:'ec',IT:'it',SF:'sf'};
+ const out={};
+ for(const b of d.branches){
+  if(b.mode==='EC+B+'){
+   const a=d.ecBetaEvidence;
+   if(a?.electronCaptureObserved)out.ec=a.electronCaptureIntensitySum;
+   if(a?.positronObserved)out['beta+']=a.positronIntensitySum;
+  }else if(map[b.mode])out[map[b.mode]]=b.percent;
+ }
+ if(documentedGamma(d))out.gamma=d.gammaLines[0].intensityPercent;
+ return out;
+}
+export const be=old.be.map(r=>{
+ const d=nuclear[r.id],intensities=modesFor(d);
+ return {...r,intensities,modes:Object.keys(intensities),seconds:d.halfLifeSeconds,nuclear:d,physics:{...r.physics,halfLifeSeconds:d.halfLifeSeconds}};
+});
 export const xe=Object.fromEntries(be.map(r=>[r.id,r]));
 const numericProperties=['Z','A','N','halfLifeSeconds','meanLifeSeconds','meltingPointC','thermalNeutronCaptureBarn','principalGammaKeV'];
 export function validQuery(q){
@@ -162,4 +177,3 @@ export function tt(){let failed=[];for(const [lang,id,text,answer,concept]of old
 
 export function Se(seconds,lang='it'){const y=Number(seconds)/31557600;for(const[scale,a,b]of[[1e9,'Ga','Gyr'],[1e6,'Ma','Myr'],[1e4,'ka','kyr']])if(y>=scale)return (y/(scale===1e4?1e3:scale)).toLocaleString(lang,{maximumSignificantDigits:3})+' '+(lang==='en'?b:a);return old.Se(Number(seconds),lang);}
 export const Xe=count=>old.Xe(count).map(card=>xe[card.id]);
-

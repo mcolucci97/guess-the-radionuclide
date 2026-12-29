@@ -682,6 +682,14 @@ function Ot({ card: e, audience: t, level: n, lang="it" }) {
       })
     : null;
 }
+function modeBadge(card,mode,lang,detail){
+ const n=card.intensities?.[mode],rare=n>0&&n<1;
+ const percent=n==null?'':n.toLocaleString(lang,{maximumSignificantDigits:5})+'%';
+ const title=(mode==='gamma'?'Iγ · ':'')+percent;
+ return j.jsx('span',{title,className:'rounded-md border px-2 py-1 text-xs font-bold',
+ style:{background:de[mode]||'white',...(rare?{border:'2px dashed #334155'}:{})},
+ children:[fe[mode],rare||detail?' '+title:'']},mode);
+}
 function kt({
   item: e,
   lang: t,
@@ -718,17 +726,7 @@ function kt({
             }),
             (0, j.jsx)(`div`, {
               className: `mt-3 flex flex-wrap gap-1`,
-              children: e.modes.map((e) =>
-                (0, j.jsx)(
-                  `span`,
-                  {
-                    className: `rounded-md border px-2 py-1 text-xs font-bold`,
-                    style: { background: de[e] || `white` },
-                    children: fe[e],
-                  },
-                  e,
-                ),
-              ),
+              children: e.modes.map(mode=>modeBadge(e,mode,t,false)),
             }),
             o === `child` && (0, j.jsx)(Ot, { card: e, audience: o, level: s, lang:t }),
             !i &&
@@ -2082,17 +2080,7 @@ function Ft({pilot,onPost,initialLang,postLabel}={}) {
             j.jsx(EvidencePanel,{card:A,lang:e}),
             (0, j.jsx)(`div`, {
               className: `my-4 flex flex-wrap gap-2`,
-              children: A.modes.map((e) =>
-                (0, j.jsx)(
-                  `span`,
-                  {
-                    className: `rounded-lg border px-3 py-2 font-bold`,
-                    style: { background: de[e] || `white` },
-                    children: fe[e],
-                  },
-                  e,
-                ),
-              ),
+              children: A.modes.map(mode=>modeBadge(A,mode,e,true)),
             }),
             o.audience === `child` &&
               (0, j.jsxs)(`div`, {
@@ -2431,4 +2419,3 @@ function Root(){const demo=new URL(location.href).searchParams.get("demo");if(["
 );
 
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-

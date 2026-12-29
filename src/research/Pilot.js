@@ -20,10 +20,9 @@ export default function Pilot({Game}){
  p={phase:route[0],items:structuredClone(forms[route[1]]||null),arm:'learning'};
  if(op==='withdraw'){s.answers=[];s.events=[];s.engine=null}
  }else{
- const cfg=await fetch('./pilot-config.json',{cache:'no-store'}).then(r=>r.json());
- if(study!=='rrci-it-1'||cfg.version!=='rrci-it-1.0'||cfg.enabled!==true||!/^https:\/\//.test(cfg.endpoint))throw Error();
- const res=await fetch(cfg.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({study,code:code.trim(),version:s.version,op,data}),signal:AbortSignal.timeout(15000)});
- if(!res.ok)throw Error();p=await res.json();}
+ if(study!=='rrci-it-1')throw Error();
+ const {submit}=await import('./direct.js');
+ p=await submit(code.trim(),op,data,s);}
  if(op==='info'){if(p.version!=='rrci-it-1.0')throw Error();s.version=p.version;p.phase='info'}
  if(p.items){s.answers=[];I(0);V(null);W(null);p.items=p.items.map(q=>({...q,order:shuffle(q.choices),whyOrder:shuffle(q.reasons)}));s.start=Date.now()}
  if(p.phase==='game'){
@@ -33,7 +32,7 @@ export default function Pilot({Game}){
  s.engine.control=p.arm==='control';
  }
  P(p)
- }catch{E('Invio non confermato. Verifica la connessione e il codice. Riprendi per controllare la fase salvata.')}finally{s.busy=false;B(false)}
+ }catch{E('Operazione non confermata. Verifica codice, browser e connessione. Riprendi per controllare la fase salvata.')}finally{s.busy=false;B(false)}
  }
  const q=page.items?.[index],phase=page.phase;
  function next(){
@@ -46,7 +45,7 @@ export default function Pilot({Game}){
  if(phase==='game')return h(React.Fragment,null,h('div',{style:{padding:8}},preview?'Anteprima · Una partita':'Studio · Una partita',preview&&button('Simula fine partita',()=>send('game')),withdraw,notice),h(Game,{pilot:s.engine,onPost:()=>send('game',{events:s.events,outcome:s.engine.match.outcome})}));
  return h('main',{lang:'it',style:{maxWidth:720,margin:'5vh auto',padding:24,display:'grid',gap:12,lineHeight:1.55,background:'white',color:'#173550'}},
  h('h1',{style:{fontSize:24,fontWeight:700}},preview?'RRCI 1.0 · Anteprima di collaudo':'RRCI 1.0 · Studio sulla radioattività'),
- phase==='code'&&h(React.Fragment,null,'Inserisci il codice personale anche per tornare al test differito.',h('input',{placeholder:'Codice personale',value:code,style:{padding:12,border:'1px solid'},onChange:e=>C(e.target.value)}),button('Leggi le informazioni',()=>send('info'),busy||!code)),
+ phase==='code'&&h(React.Fragment,null,'Usa il codice personale e lo stesso browser anche per il richiamo. Conserva i dati del sito.',h('input',{type:'password',autoComplete:'off',placeholder:'Codice personale',value:code,style:{padding:12,border:'1px solid'},onChange:e=>C(e.target.value)}),button('Leggi le informazioni',()=>send('info'),busy||!code)),
  phase==='info'&&h(React.Fragment,null,!preview&&h('p',null,'Partecipazione facoltativa. Una partita con o senza aiuti assegnati a caso, due prove da 13 domande e un richiamo da 8 tra 7 e 14 giorni. Conserva il codice personale. Per rifiutare puoi tornare al gioco normale senza iscriverti.'),h('p',{style:{whiteSpace:'pre-wrap'}},page.info),h('label',null,h('input',{type:'checkbox',checked:agree,onChange:e=>A(e.target.checked)}),preview?' Avvia la simulazione senza iscrivermi.':' Sono maggiorenne, ho letto le informazioni e scelgo volontariamente di partecipare.'),button(preview?'Avvia anteprima':'Partecipa o riprendi',()=>send('join',{adult:true,confirm:agree}),!agree||busy)),
  q&&h(React.Fragment,null,h('progress',{value:index+1,max:page.items.length}),h('p',null,({pre:'Prima della partita',post:'Dopo la partita',delayed:'A distanza'})[phase]+' · '+(index+1)+' / '+page.items.length),h('strong',null,q.text),
  q.order.length?q.order.map(i=>button((choice===i?'● ':'○ ')+q.choices[i],()=>V(i),busy)):h(React.Fragment,null,'Evita nomi e informazioni personali. Puoi lasciare vuoto.',h('textarea',{maxLength:500,style:{border:'1px solid',padding:12},value:choice??'',onChange:e=>V(e.target.value)})),

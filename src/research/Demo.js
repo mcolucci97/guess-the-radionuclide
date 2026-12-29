@@ -11,7 +11,7 @@ export function Invite({lang}){
  const [open,set]=useState(()=>{try{return !sessionStorage.getItem('rn-demo-seen')}catch{return true}});
  function close(){remember();set(false)}
  const [live,setLive]=useState(false);
- useEffect(()=>{let mounted=true;fetch('./pilot-config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{if(mounted&&c.enabled===true&&c.version==='rrci-it-1.0'&&/^https:\/\//.test(c.endpoint))setLive(true)}).catch(()=>{});return()=>{mounted=false}},[]);
+ useEffect(()=>{let mounted=true;fetch('./pilot-config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{if(mounted&&c.enabled===true&&c.version==='rrci-it-1.0'&&c.direct===true)setLive(true)}).catch(()=>{});return()=>{mounted=false}},[]);
  const label=t('Partecipa alla ricerca','Take part in research','Participer à la recherche');
  if(!open)return btn(label+(live?' · RRCI':' · Demo'),()=>set(true),false,true);
  return h('aside',{style:box,lang},h('small',null,live?'RRCI 1.0 · IT · 18+':'DEMO · '+t('Iscrizioni chiuse','Enrolment closed','Inscriptions fermées')),
