@@ -150,7 +150,7 @@
           "blocks": [
             {
               "title": "A nuclear identity",
-              "text": "A radionuclide is a radioactive nuclide. Its name pairs an element with a mass number: K-40 is a potassium isotope with 40 nucleons. The γ symbol marks a documented nuclear line with intensity of at least 1% per decay. Annihilation photons are excluded. Weak β branches may have no icon."
+              "text": "A radionuclide is a radioactive nuclide. Its name pairs an element with a mass number: K-40 is a potassium isotope with 40 nucleons. The γ symbol marks a documented nuclear line even below 1% per decay. Annihilation photons are excluded. Weak β branches may have no icon."
             },
             {
               "title": "One property at a time",
@@ -400,7 +400,7 @@
           "blocks": [
             {
               "title": "Daughter nuclear states",
-              "text": "A decay can populate an excited daughter state. Later de-excitation may produce γ or internal-conversion electrons. In electron capture, atomic relaxation may produce X-rays and Auger electrons. The γ symbol marks a documented nuclear line with intensity of at least 1% per decay. Annihilation photons are excluded. Weak β branches may have no icon."
+              "text": "A decay can populate an excited daughter state. Later de-excitation may produce γ or internal-conversion electrons. In electron capture, atomic relaxation may produce X-rays and Auger electrons. The γ symbol marks a documented nuclear line even below 1% per decay. Annihilation photons are excluded. Weak β branches may have no icon."
             },
             {
               "title": "Annihilation after β+",

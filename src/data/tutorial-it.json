@@ -150,7 +150,7 @@
           "blocks": [
             {
               "title": "Un’identità nucleare",
-              "text": "Un radionuclide è un nuclide radioattivo. Il nome unisce elemento e numero di massa: K-40 è un isotopo del potassio con 40 nucleoni. Il simbolo γ indica una riga nucleare documentata con intensità di almeno l’1% per decadimento. I fotoni di annichilazione sono esclusi. Rami β deboli possono essere presenti anche senza icona."
+              "text": "Un radionuclide è un nuclide radioattivo. Il nome unisce elemento e numero di massa: K-40 è un isotopo del potassio con 40 nucleoni. Il simbolo γ indica una riga nucleare documentata anche sotto l’1% per decadimento. I fotoni di annichilazione sono esclusi. Rami β deboli possono essere presenti anche senza icona."
             },
             {
               "title": "Una proprietà alla volta",
@@ -400,7 +400,7 @@
           "blocks": [
             {
               "title": "Stati del nucleo figlio",
-              "text": "Un decadimento può popolare uno stato eccitato del figlio. La successiva diseccitazione può produrre γ o elettroni di conversione interna. Nella cattura elettronica, il riassetto atomico può produrre raggi X ed elettroni Auger. Il simbolo γ indica una riga nucleare documentata con intensità di almeno l’1% per decadimento. I fotoni di annichilazione sono esclusi. Rami β deboli possono essere presenti anche senza icona."
+              "text": "Un decadimento può popolare uno stato eccitato del figlio. La successiva diseccitazione può produrre γ o elettroni di conversione interna. Nella cattura elettronica, il riassetto atomico può produrre raggi X ed elettroni Auger. Il simbolo γ indica una riga nucleare documentata anche sotto l’1% per decadimento. I fotoni di annichilazione sono esclusi. Rami β deboli possono essere presenti anche senza icona."
             },
             {
               "title": "Annichilazione dopo il β+",

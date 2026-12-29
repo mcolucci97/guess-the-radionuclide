@@ -1,15 +1,19 @@
+import weakLines from '../data/weak-lines.json' with {type:'json'};
 import {phraseKey} from './phraseKey.js';
 import {understand} from './language.js';
 import * as old from './legacy.js';
 import model from '../data/intent-model.json' with {type:'json'};
 import {classify} from './semantic.js';
-import nuclear from '../data/nuclear-overlay.json' with {type:'json'};
+import originalData from '../data/nuclear-overlay.json' with {type:'json'};
+// The frozen overlay stays unchanged. Add one resolved subthreshold line where needed.
+const nuclear=Object.fromEntries(Object.entries(originalData).map(([id,d])=>[id,
+ {...d,gammaLines:d.gammaLines.length?d.gammaLines:weakLines[id]?[weakLines[id]]:[],gammaThresholdPercent:null}]));
 export * from './legacy.js';
 export const Te={...old.Te,'space.application':{...old.Te['space.application'],label:{it:'Ha applicazioni spaziali?',en:'Does it have space applications?',fr:'A-t-il des applications spatiales ?'}}};
 // The predicate concerns the filtered nuclear line list, excluding annihilation.
 export function documentedGamma(data) {
  if(!Array.isArray(data?.gammaLines)) return null;
- return data.gammaLines.some(line=>Number.isFinite(line.keV)&&line.intensityPercent>=1);
+ return data.gammaLines.some(line=>Number.isFinite(line.keV)&&line.intensityPercent>0);
 }
 export function qe(audience='adult',level='base',lang='it'){
  const suggestions=old.qe(audience,level,lang);
@@ -27,7 +31,7 @@ export const xe=Object.fromEntries(be.map(r=>[r.id,r]));
 const numericProperties=['Z','A','N','halfLifeSeconds','meanLifeSeconds','meltingPointC','thermalNeutronCaptureBarn','principalGammaKeV'];
 export function validQuery(q){
  if(!q||q.type!=='parsed'||typeof q.negated!=='boolean')return false;
- if(q.queryType==='concept')return !!old.Te[q.conceptId];
+ if(q.queryType==='concept')return q.conceptId==='physics.gamma1'||!!old.Te[q.conceptId];
  if(q.queryType==='numeric')return numericProperties.includes(q.property)&&['<','>','<=','>=','=='].includes(q.operator)&&typeof q.value==='number'&&Number.isFinite(q.value)&&(q.property==='meltingPointC'||q.value>=0);
  if(q.queryType==='text')return ['nameStartsWith','nameEndsWith','symbolStartsWith'].includes(q.property)&&/^[a-z]$/i.test(q.value);
  if(q.queryType==='timeOrder')return ['second','minute','hour','day','month','year','million_year'].includes(q.unit);
@@ -56,6 +60,11 @@ export function ze(text,lang='it'){
  if(/^(?:quale|qual|quel|quelle|what|which|how|come|comment|pourquoi|perche|a quel point)\b/.test(clean))return {type:'invalid',reason:'open_question'};
  const negative=text.trim().match(/^(?:[èe] falso che|is it false that|est-il faux que)\s+(.+)$/i);
  if(negative){const q=ze(negative[1],lang);return q.type==='parsed'?{...q,negated:!q.negated,original:text}:q;}
+ if(/(?:gamma|γ)/.test(s)&&/%/.test(s)){
+  if(!/\b(?:and|or|et|ou|non|not|pas|beta|alpha|alfa|kev|mev)\b/.test(s)&&!/[0-9]/.test(s.replace(/(?:>=|≥|at least|almeno|au moins)\s*1\s*%/,''))&&/(?:>=|≥|at least|almeno|au moins)\s*1\s*%/.test(s))
+   return {type:'parsed',queryType:'concept',conceptId:'physics.gamma1',negated:false,language:lang,original:text};
+  return {type:'clarify',reason:'gamma_comparison'};
+ }
  const extra=understand(text,lang,old.Pe);
  if(extra&&(extra.type!=='parsed'||validQuery(extra)))return extra;
  if(/\bbeta\b/.test(s)&&!/(beta\s*(?:[+-]|minus|plus|meno|piu)|elettron.*beta|beta.*elettron|beta.*electron)/.test(s))return {type:'clarify',reason:'beta_ambiguous'};
@@ -99,6 +108,11 @@ export function Ue(card,q,lang='it'){
  if(q?.type!=='parsed')return q||{type:'unknown'};
  if(!validQuery(q))return {type:'unsupported',reason:'invalid_query'};
  if(q.queryType==='numeric'&&q.property==='principalGammaKeV'){const v=card.nuclear?.gammaLines?.[0]?.keV;if(!Number.isFinite(v))return {type:'unsupported',reason:'missing_gamma_line'};const yes=({'<':v<q.value,'>':v>q.value,'<=':v<=q.value,'>=':v>=q.value,'==':v===q.value})[q.operator];return {type:'ok',yes:q.negated?!yes:yes,query:q,explanation:old.je(lang),confidence:1};}
+ if(q.queryType==='concept'&&q.conceptId==='physics.gamma1'){
+  if(!Array.isArray(card.nuclear?.gammaLines))return {type:'unsupported',reason:'missing_gamma_data'};
+  const yes=card.nuclear.gammaLines.some(l=>l.intensityPercent>=1);
+  return {type:'ok',yes:q.negated?!yes:yes,query:q,concept:q.conceptId,confidence:1,explanation:thresholdLabel[lang]};
+ }
  if(q.queryType==='concept'&&q.conceptId==='physics.gamma'){
   const found=documentedGamma(card.nuclear);
   if(found===null)return {type:'unsupported',reason:'missing_gamma_data'};
@@ -118,11 +132,17 @@ export function Ue(card,q,lang='it'){
 export const We=(card,text,lang='it')=>Ue(card,ze(text,lang),lang);
 export const Ge=(card,q,lang='it')=>Ue(card,q,lang);
 const gammaLabel={
+ it:'È documentata una riga γ nucleare, anche debole? (Esclusi raggi X e annichilazione)',
+ en:'Is a nuclear γ line documented, even a weak one? (Excluding X-rays and annihilation)',
+ fr:'Une raie γ nucléaire est-elle documentée, même faible ? (Hors rayons X et annihilation)'
+};
+const thresholdLabel={
  it:'È documentata una riga γ nucleare con intensità ≥ 1% per decadimento? (Esclusa annichilazione)',
  en:'Is a nuclear γ line documented with intensity ≥ 1% per decay? (Excluding annihilation)',
  fr:'Une raie γ nucléaire est-elle documentée avec une intensité ≥ 1 % par désintégration ? (Hors annihilation)'
 };
 export function formatQuery(q,lang='it'){
+ if(q.conceptId==='physics.gamma1')return thresholdLabel[lang];
  if(q.conceptId==='physics.gamma')return (q.negated?({it:'NON ',en:'NOT ',fr:'NON '})[lang]:'')+gammaLabel[lang];
  const not={it:'NON: ',en:'NOT: ',fr:'NON : '};let s='';
  if(q.queryType==='concept')s=old.Te[q.conceptId]?.label[lang]||q.conceptId;

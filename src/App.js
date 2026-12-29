@@ -1,3 +1,4 @@
+import {Invite,Demo} from './research/Demo.js';
 import {hint} from './engine/language.js';
 import TutorialEntry from "./tutorial/Entry.jsx";
 import {useLearning} from "./learning/useLearning.js";
@@ -918,7 +919,7 @@ function Pt({ lang: e, context: t, close: n }) {
     ],
   });
 }
-function Ft({pilot,onPost}={}) {
+function Ft({pilot,onPost,initialLang,postLabel}={}) {
   const initialParams=new URL(location.href).searchParams;
   const studyId=!pilot&&initialParams.get('study');
   const learning=useLearning(pilot);
@@ -931,7 +932,7 @@ function Ft({pilot,onPost}={}) {
   const [questionBusy,setQuestionBusy]=_.useState(false);
   const [privacy,setPrivacy]=_.useState(null);
   _.useEffect(()=>{if(!privacy)return;const cover=document.querySelector('.privacy-screen');if(!cover)return;const els=[...cover.parentElement.children].filter(el=>el!==cover);els.forEach(el=>{el.inert=true;el.setAttribute('aria-hidden','true');});cover.querySelector('button')?.focus();return()=>els.forEach(el=>{el.inert=false;el.removeAttribute('aria-hidden');});},[privacy]);
-  let [e, t] = (0, _.useState)(`it`),
+  let [e, t] = (0, _.useState)(initialLang||(['en','fr'].includes(initialParams.get('lang'))?initialParams.get('lang'):'it')),
     n = gt[e],
     r = _t[e],
     [i, a] = (0, _.useState)(pilot?'pilot':studyId ? 'research' : initialParams.has('room') ? 'online' : 'home'),
@@ -1326,6 +1327,7 @@ function Ft({pilot,onPost}={}) {
                     className: `mt-6 text-xl text-slate-600`,
                     children: n.subtitle,
                   }),
+                  !pilot && !researchActive && !studyId && (0,j.jsx)(Invite,{lang:e}),
                   (0, j.jsxs)(`p`, {
                     className: `mt-5 text-slate-600`,
                     children: [
@@ -1492,7 +1494,7 @@ function Ft({pilot,onPost}={}) {
           children:
             y === `end`
               ? (0, j.jsx)(It, {
-                  t: pilot?{...n,newGame:'Continua al questionario'}:n,
+                  t: pilot?{...n,newGame:postLabel||'Continua al questionario'}:n,
                   lang: e,
                   winner: he,
                   p1: f,
@@ -2423,7 +2425,7 @@ function It({
 }
 import {story,compareClock} from './learning/stories.js';
 const Pilot=_.lazy(()=>import('./research/Pilot.js'));
-function Root(){return new URL(location.href).searchParams.has('pilot')?j.jsx(_.Suspense,{fallback:'Caricamento…',children:j.jsx(Pilot,{Game:Ft})}):j.jsx(Ft,{})}
+function Root(){const demo=new URL(location.href).searchParams.get("demo");if(["it","en","fr"].includes(demo))return j.jsx(Demo,{Game:Ft,lang:demo});return new URL(location.href).searchParams.has('pilot')?j.jsx(_.Suspense,{fallback:'Caricamento…',children:j.jsx(Pilot,{Game:Ft})}):j.jsx(Ft,{})}
 (0, v.createRoot)(document.getElementById(`root`)).render(
   (0, j.jsx)(_.StrictMode, { children: (0,j.jsx)(Root,{}) }),
 );

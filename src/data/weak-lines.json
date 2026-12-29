@@ -1,0 +1,100 @@
+{
+  "At-211": {
+    "keV": 687.0,
+    "intensityPercent": 0.261,
+    "daughter": "Po-211",
+    "uncertaintyKeV": 0.1,
+    "uncertaintyPercent": 0.012
+  },
+  "Y-90": {
+    "keV": 2186.242,
+    "intensityPercent": 1.4e-06,
+    "daughter": "Zr-90",
+    "uncertaintyKeV": 0.025,
+    "uncertaintyPercent": 3e-07
+  },
+  "Sr-89": {
+    "keV": 908.96,
+    "intensityPercent": 0.00956,
+    "daughter": "Y-89",
+    "uncertaintyKeV": 0.025,
+    "uncertaintyPercent": 5e-05
+  },
+  "Kr-85": {
+    "keV": 513.997,
+    "intensityPercent": 0.434,
+    "daughter": "Rb-85",
+    "uncertaintyKeV": 0.005,
+    "uncertaintyPercent": 0.01
+  },
+  "U-238": {
+    "keV": 49.55,
+    "intensityPercent": 0.064,
+    "daughter": "Th-234",
+    "uncertaintyKeV": 0.06,
+    "uncertaintyPercent": 0.008
+  },
+  "Rn-222": {
+    "keV": 510.0,
+    "intensityPercent": 0.076,
+    "daughter": "Po-218",
+    "uncertaintyKeV": 2.0,
+    "uncertaintyPercent": 0.001
+  },
+  "Th-232": {
+    "keV": 63.81,
+    "intensityPercent": 0.263,
+    "daughter": "Ra-228",
+    "uncertaintyKeV": 0.01,
+    "uncertaintyPercent": 0.013
+  },
+  "Cu-64": {
+    "keV": 1345.77,
+    "intensityPercent": 0.472,
+    "daughter": "Ni-64",
+    "uncertaintyKeV": 0.06,
+    "uncertaintyPercent": 0.004
+  },
+  "Tc-99": {
+    "keV": 89.5,
+    "intensityPercent": 0.00065,
+    "daughter": "Ru-99",
+    "uncertaintyKeV": 0.2,
+    "uncertaintyPercent": 0.00015
+  },
+  "Po-210": {
+    "keV": 803.06,
+    "intensityPercent": 0.00103,
+    "daughter": "Pb-206",
+    "uncertaintyKeV": 0.03,
+    "uncertaintyPercent": 6e-05
+  },
+  "Pu-238": {
+    "keV": 43.498,
+    "intensityPercent": 0.0392,
+    "daughter": "U-234",
+    "uncertaintyKeV": 0.001,
+    "uncertaintyPercent": 0.0008
+  },
+  "Pu-239": {
+    "keV": 12.975,
+    "intensityPercent": 0.0341,
+    "daughter": "U-235",
+    "uncertaintyKeV": 0.01,
+    "uncertaintyPercent": 0.0009
+  },
+  "Cm-244": {
+    "keV": 42.824,
+    "intensityPercent": 0.02635,
+    "daughter": "Pu-240",
+    "uncertaintyKeV": 0.008,
+    "uncertaintyPercent": 0.003779761897262842
+  },
+  "Cf-252": {
+    "keV": 43.399,
+    "intensityPercent": 0.014841,
+    "daughter": "Cm-248",
+    "uncertaintyKeV": 0.025,
+    "uncertaintyPercent": 0.000873
+  }
+}

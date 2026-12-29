@@ -20,8 +20,10 @@ export function story(c,lang,level){
  const note=peer?.[i+1]||pick('A parità di numero di nuclei, un’emivita più breve implica un’attività iniziale maggiore.','For equal numbers of nuclei, a shorter half-life means higher initial activity.','À nombre de noyaux égal, une période plus courte implique une activité initiale supérieure.');
  const clock=pick(`${left} ${time}, senza nuovi apporti, restano in media 500 nuclei di ${c.id} su 1 000.`,`${left} ${time}, an isolated sample initially containing 1,000 ${c.id} nuclei retains 500 on average.`,`${left} ${time}, sans nouvel apport, il reste en moyenne 500 noyaux de ${c.id} sur 1 000.`);
  const g=n.gammaLines[0],number=x=>x.toLocaleString(lang,{maximumSignificantDigits:6});
- const extra=level==='scientist'? ` N = ${c.A} − ${c.Z} = ${c.A-c.Z}. τ ≈ ${number(c.seconds/Math.LN2)} s.`+(g?` γ · ${g.daughter} · ${number(g.keV)} keV · Iγ = ${number(g.intensityPercent)} %.`:''):'';
- return [c.story[lang],change,note,clock+extra].join(' ');
+ const weak=g&&g.intensityPercent<1?pick('Una riga γ debole accompagna il decadimento.','A weak γ line accompanies the decay.','Une raie γ faible accompagne la désintégration.'):'';
+ const rn=c.id==='Rn-222'?pick('Il ramo α può popolare uno stato eccitato di ²¹⁸Po. La sua diseccitazione produce circa 76 fotoni γ da 510 keV ogni 100 000 decadimenti di ²²²Rn.','The α decay can populate excited ²¹⁸Po. Its de-excitation produces about 76 γ photons at 510 keV per 100,000 decays of ²²²Rn.','La désintégration α peut peupler un état excité de ²¹⁸Po. Sa désexcitation produit environ 76 photons γ de 510 keV pour 100 000 désintégrations de ²²²Rn.'):weak;
+ const extra=level==='scientist'? ` N = ${c.A} − ${c.Z} = ${c.A-c.Z}. τ ≈ ${number(c.seconds/Math.LN2)} s.`+(g?` γ · ${g.daughter} · ${number(g.keV)}${g.uncertaintyKeV?' ± '+number(g.uncertaintyKeV):''} keV · Iγ = ${number(g.intensityPercent)}${g.uncertaintyPercent?' ± '+number(g.uncertaintyPercent):''} %.`:''):'';
+ return [c.story[lang],change,rn,note,clock+extra].filter(Boolean).join(' ');
 }
 
 // Compare equal populations against the nearest half-life on a logarithmic scale.

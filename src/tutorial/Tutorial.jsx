@@ -1,3 +1,4 @@
+import GammaLab from './GammaLab.js';
 import React, {useEffect,useRef,useState} from 'react';
 import it from '../data/tutorial-it.json';
 import en from '../data/tutorial-en.json';
@@ -33,6 +34,8 @@ export default function Tutorial({lang='it',level=null,setLevel,close,start,card
       <article className="tv3-lesson" aria-labelledby="tv3-heading" data-tutorial-chapter={chapter.id}><Visuals key={`${selected}-${chapter.id}`} chapter={chapter} level={selected} lang={language} labels={d.labels} cards={cards} deck={deck}/><div className="tv3-explanation">{chapter.blocks.map((b,i)=><section key={i}><span className="tv3-block-number" aria-hidden="true">0{i+1}</span><div><h2>{b.title}</h2><p>{b.text}</p></div></section>)}<aside className="tv3-takeaway"><h2>{u.takeaway}</h2><p>{chapter.takeaway}</p></aside></div></article>
       <nav className="tv3-navigation" aria-label={u.badge}><button className="tv3-prev" disabled={index===0} onClick={()=>go(index-1)}>← {u.previous}</button><div className="tv3-progress"><span role="status">{u.chapter} {index+1} {u.of} {chapters.length}</span><div>{chapters.map((c,i)=><button key={c.id} aria-label={`${u.chapter} ${i+1}: ${c.title}`} aria-current={i===index?'step':undefined} onClick={()=>go(i)}><span/></button>)}</div></div>{index<chapters.length-1?<button className="tv3-next" onClick={()=>go(index+1)}>{u.next} →</button>:<button className="tv3-next" onClick={start}>{u.play} →</button>}</nav>
     </>}
-    <details className="tv3-references"><summary>{u.sources}</summary><ul>{references.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details>
+    {(!selected||index===0||chapter.id==='emissions')&&<GammaLab key={selected||'intro'} lang={language} level={selected}/>}
+    <details className="tv3-references" ><summary>{u.sources}</summary><ul>{references.map(([label,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{label}</a></li>)}</ul></details>
   </main>;
 }
+

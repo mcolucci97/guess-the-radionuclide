@@ -150,7 +150,7 @@
           "blocks": [
             {
               "title": "Une identité nucléaire",
-              "text": "Un radionucléide est un nucléide radioactif. Son nom associe élément et nombre de masse : K-40 est un isotope du potassium à 40 nucléons. Le symbole γ indique une raie nucléaire documentée d’intensité au moins égale à 1 % par désintégration. Les photons d’annihilation sont exclus. Certaines branches β faibles n’ont pas d’icône."
+              "text": "Un radionucléide est un nucléide radioactif. Son nom associe élément et nombre de masse : K-40 est un isotope du potassium à 40 nucléons. Le symbole γ indique une raie nucléaire documentée même en dessous de 1 % par désintégration. Les photons d’annihilation sont exclus. Certaines branches β faibles n’ont pas d’icône."
             },
             {
               "title": "Une propriété à la fois",
@@ -400,7 +400,7 @@
           "blocks": [
             {
               "title": "États du noyau fils",
-              "text": "Une désintégration peut peupler un état excité du fils. La désexcitation peut produire des γ ou des électrons de conversion interne. En capture électronique, la relaxation atomique peut produire des rayons X et des électrons Auger. Le symbole γ indique une raie nucléaire documentée d’intensité au moins égale à 1 % par désintégration. Les photons d’annihilation sont exclus. Certaines branches β faibles n’ont pas d’icône."
+              "text": "Une désintégration peut peupler un état excité du fils. La désexcitation peut produire des γ ou des électrons de conversion interne. En capture électronique, la relaxation atomique peut produire des rayons X et des électrons Auger. Le symbole γ indique une raie nucléaire documentée même en dessous de 1 % par désintégration. Les photons d’annihilation sont exclus. Certaines branches β faibles n’ont pas d’icône."
             },
             {
               "title": "Annihilation après le β+",

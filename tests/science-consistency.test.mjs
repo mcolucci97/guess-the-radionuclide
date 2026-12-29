@@ -6,13 +6,13 @@ import {propertyText} from '../src/learning/gameplay.js';
 const query=id=>({type:'parsed',queryType:'concept',conceptId:'physics.'+id,negated:false});
 test('Nuclear line list, icon and affirmative/negative answers agree',()=>{
  for(const card of be){
-  const q=query('gamma'),yes=card.nuclear.gammaLines.some(l=>l.intensityPercent>=1);
+  const q=query('gamma'),yes=card.nuclear.gammaLines.some(l=>l.intensityPercent>0);
   assert.equal(Ge(card,q).yes,yes,card.id);
   assert.equal(Ge(card,{...q,negated:true}).yes,!yes);
   assert.equal(card.modes.includes('gamma'),yes);
  }
  assert.equal(Ge({},query('gamma')).type,'unsupported');
- for(const lang of ['it','en','fr'])assert.match(formatQuery(query('gamma'),lang),/1 *%/);
+ for(const lang of ['it','en','fr'])assert.match(formatQuery(query('gamma1'),lang),/1 *%/);
 });
 test('All beta branches agree across the tutorial and game',()=>{
  for(const c of be)for(const [key,id] of [['betaMinus','beta_minus'],['betaPlus','beta_plus']]){
