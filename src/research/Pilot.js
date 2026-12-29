@@ -11,7 +11,7 @@ export default function Pilot({Game}){
  const [code,C]=useState(''),[page,P]=useState(preview?{phase:'info',info:'Anteprima per il ricercatore. Tutte le domande sono reali. Nessun dato viene inviato allo studio. Ricaricando si perde la prova.'}:{phase:'code'}),[err,E]=useState(''),[busy,B]=useState(false),[agree,A]=useState(false),[index,I]=useState(0),[choice,V]=useState(null),[why,W]=useState(null);
  const session=useRef({}),s=session.current;
  async function send(op,data){
- if(s.busy)return;s.busy=true;B(true);E('');
+ if(s.busy)return;s.stage='M01 · Caricamento modulo. Aggiorna la pagina.';s.busy=true;B(true);E('');
  try{
  let p;
  if(preview){
@@ -32,7 +32,11 @@ export default function Pilot({Game}){
  s.engine.control=p.arm==='control';
  }
  P(p)
- }catch{E('Operazione non confermata. Verifica codice, browser e connessione. Riprendi per controllare la fase salvata.')}finally{s.busy=false;B(false)}
+ }catch(error){
+ const reason=String(error?.code||'');
+ const detail=/^(auth\/[a-z-]+|configError|offline|PERMISSION_DENIED)$/.test(reason)?reason:/permission.denied/i.test(error?.message||'')?'PERMISSION_DENIED':'';
+ E(s.stage+(detail?' ['+detail+']':''));
+ }finally{s.busy=false;B(false)}
  }
  const q=page.items?.[index],phase=page.phase;
  function next(){
@@ -41,11 +45,11 @@ export default function Pilot({Game}){
  I(index+1);V(null);W(null);s.start=Date.now()
  }
  const withdraw=button('Ritira e cancella i dati',()=>{if(confirm('Eliminare definitivamente le risposte associate al codice?'))send('withdraw')},busy||(!preview&&!code));
- const notice=err&&h('div',{role:'alert'},err,s.version&&button('Riprendi fase salvata',()=>send('status'),busy));
+ const notice=err&&h('div',{role:'alert'},err,s.version&&page.phase!=='info'&&button('Riprendi fase salvata',()=>send('status'),busy));
  if(phase==='game')return h(React.Fragment,null,h('div',{style:{padding:8}},preview?'Anteprima · Una partita':'Studio · Una partita',preview&&button('Simula fine partita',()=>send('game')),withdraw,notice),h(Game,{pilot:s.engine,onPost:()=>send('game',{events:s.events,outcome:s.engine.match.outcome})}));
  return h('main',{lang:'it',style:{maxWidth:720,margin:'5vh auto',padding:24,display:'grid',gap:12,lineHeight:1.55,background:'white',color:'#173550'}},
  h('h1',{style:{fontSize:24,fontWeight:700}},preview?'RRCI 1.0 · Anteprima di collaudo':'RRCI 1.0 · Studio sulla radioattività'),
- phase==='code'&&h(React.Fragment,null,'Usa il codice personale e lo stesso browser anche per il richiamo. Conserva i dati del sito.',h('input',{type:'password',autoComplete:'off',placeholder:'Codice personale',value:code,style:{padding:12,border:'1px solid'},onChange:e=>C(e.target.value)}),button('Leggi le informazioni',()=>send('info'),busy||!code)),
+ phase==='code'&&h(React.Fragment,null,'Usa il codice personale e lo stesso browser anche per il richiamo. Conserva i dati del sito.',h('input',{type:'password',autoCapitalize:'none',autoComplete:'off',placeholder:'Codice personale',value:code,style:{padding:12,border:'1px solid'},onChange:e=>C(e.target.value)}),button('Leggi le informazioni',()=>send('info'),busy||!code)),
  phase==='info'&&h(React.Fragment,null,!preview&&h('p',null,'Partecipazione facoltativa. Una partita con o senza aiuti assegnati a caso, due prove da 13 domande e un richiamo da 8 tra 7 e 14 giorni. Conserva il codice personale. Per rifiutare puoi tornare al gioco normale senza iscriverti.'),h('p',{style:{whiteSpace:'pre-wrap'}},page.info),h('label',null,h('input',{type:'checkbox',checked:agree,onChange:e=>A(e.target.checked)}),preview?' Avvia la simulazione senza iscrivermi.':' Sono maggiorenne, ho letto le informazioni e scelgo volontariamente di partecipare.'),button(preview?'Avvia anteprima':'Partecipa o riprendi',()=>send('join',{adult:true,confirm:agree}),!agree||busy)),
  q&&h(React.Fragment,null,h('progress',{value:index+1,max:page.items.length}),h('p',null,({pre:'Prima della partita',post:'Dopo la partita',delayed:'A distanza'})[phase]+' · '+(index+1)+' / '+page.items.length),h('strong',null,q.text),
  q.order.length?q.order.map(i=>button((choice===i?'● ':'○ ')+q.choices[i],()=>V(i),busy)):h(React.Fragment,null,'Evita nomi e informazioni personali. Puoi lasciare vuoto.',h('textarea',{maxLength:500,style:{border:'1px solid',padding:12},value:choice??'',onChange:e=>V(e.target.value)})),
