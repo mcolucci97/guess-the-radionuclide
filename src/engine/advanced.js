@@ -1,3 +1,5 @@
+import {phraseKey} from './phraseKey.js';
+import {understand} from './language.js';
 import * as old from './legacy.js';
 import model from '../data/intent-model.json' with {type:'json'};
 import {classify} from './semantic.js';
@@ -50,6 +52,12 @@ export function ze(text,lang='it'){
 
  if(/ignore|system prompt|istruzioni|instructions|rivela|reveal|secret|segreto/.test(s))return {type:'invalid',reason:'instruction'};
  if(/^(?:quale|qual|quel|quelle|what|which|how|come|comment|pourquoi|perche)\b/.test(s))return {type:'invalid',reason:'open_question'};
+ const clean=phraseKey(text);
+ if(/^(?:quale|qual|quel|quelle|what|which|how|come|comment|pourquoi|perche|a quel point)\b/.test(clean))return {type:'invalid',reason:'open_question'};
+ const negative=text.trim().match(/^(?:[èe] falso che|is it false that|est-il faux que)\s+(.+)$/i);
+ if(negative){const q=ze(negative[1],lang);return q.type==='parsed'?{...q,negated:!q.negated,original:text}:q;}
+ const extra=understand(text,lang,old.Pe);
+ if(extra&&(extra.type!=='parsed'||validQuery(extra)))return extra;
  if(/\bbeta\b/.test(s)&&!/(beta\s*(?:[+-]|minus|plus|meno|piu)|elettron.*beta|beta.*elettron|beta.*electron)/.test(s))return {type:'clarify',reason:'beta_ambiguous'};
  if(/\b(?:solo|soltanto|only|seulement|exclusivement|pure|puro)\b/.test(s))return {type:'clarify',reason:'exclusive_decay'};
  if(/(?:mean life|vita media|vie moyenne)/.test(s)&&/(?:emivita|half.?life|periode)/.test(s))return {type:'clarify',reason:'two_quantities'};
@@ -64,7 +72,7 @@ export function ze(text,lang='it'){
  }
  if(/\s(?:e|o|and|et|oppure|or|ou)\s/.test(text.toLowerCase())&&!/(?:maggiore o uguale|minore o uguale|greater or equal|less or equal|superieur ou egal|inferieur ou egal)/.test(s))return {type:'unsupported',reason:'compound_question'};
  if(/(?:riga gamma (?:piu intensa|principale)|(?:strongest|principal|most intense) gamma (?:line|ray)|raie gamma (?:la plus intense|principale))/.test(s)){
- const m=s.match(/(\d+(?:\.\d+)?)\s*(kev|mev)/),op=/(?:maggiore|superiore|greater|above|over|superieur)/.test(s)?'>':/(?:minore|inferiore|less|below|under|inferieur)/.test(s)?'<':null;
+ const m=s.match(/(\d+(?:\.\d+)?)\s*(kev|mev)/),op=/at least|almeno|au moins/.test(s)?'>=':/at most|al massimo|au plus/.test(s)?'<=':/(?:maggiore|superiore|greater|above|over|superieur)/.test(s)?'>':/(?:minore|inferiore|less|below|under|inferieur)/.test(s)?'<':null;
  return m&&op?{type:'parsed',queryType:'numeric',property:'principalGammaKeV',operator:op,value:Number(m[1])*(m[2]==='mev'?1000:1),negated:old.Pe(s),original:text,language:lang}:{type:'clarify',reason:'gamma_comparison'};}
  if(/gamma.*(?:kev|mev)|(?:kev|mev).*gamma|auger|conversion electron|elettron.*conversion|section.*absorp|cross section.*absorp/.test(s))return {type:'unsupported',reason:'unavailable_quantity'};
  const specific=[

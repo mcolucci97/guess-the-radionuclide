@@ -1,3 +1,4 @@
+import {hint} from './engine/language.js';
 import TutorialEntry from "./tutorial/Entry.jsx";
 import {useLearning} from "./learning/useLearning.js";
 import {LearningPanel, LearningRecap} from "./learning/LearningPanel.jsx";
@@ -1122,7 +1123,7 @@ function Ft({pilot,onPost}={}) {
     }
     if (l.type !== `ok`) {
       k(
-        l.type === `invalid`
+        hint(l.reason,e) || (l.type === `invalid`
           ? n.questionInvalid
           : l.type === `unsupported`
             ? n.questionUnsupported
@@ -1138,7 +1139,7 @@ function Ft({pilot,onPost}={}) {
                   : e === `fr`
                     ? `Cette question est ambiguë : précisez la propriété, le mode de désintégration ou le contexte.`
                     : `This question is ambiguous: specify the property, decay mode or context.`
-              : n.questionUnknown,
+              : n.questionUnknown),
       );
       return;
     }
