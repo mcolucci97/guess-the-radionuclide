@@ -1,0 +1,13 @@
+name = "rn-pilot-staging"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+[vars]
+ACTIVE = "false"
+STUDY = "demo"
+VERSION = "rrci01-it-pilot1"
+ORIGIN = "https://mcolucci97.github.io"
+INFO = ""
+[[d1_databases]]
+binding = "DB"
+database_name = "rn-pilot-staging"
+database_id = "REPLACE_IN_PRIVATE_CONFIG"

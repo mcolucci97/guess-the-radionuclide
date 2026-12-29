@@ -56,7 +56,7 @@ export class LearningEngine {
     return d.automatic&&schedule?this.plan(d,'answer'):null;
   }
   plan(d,stage,assessment=null) {
-    if(!this.hydrated||!this.match||this.match.finished||!d.reliable||!d.conceptIds.length)return null;
+    if(this.control||!this.hydrated||!this.match||this.match.finished||!d.reliable||!d.conceptIds.length)return null;
     const conceptId=d.conceptIds[0], evidence=this.profile.concepts[conceptId];
     const cooldown=explanationAllowed(evidence,this.profile.completedMatches,this.now());
     const relation=relationFor(d.conceptIds,d.actionId,d.query);
@@ -137,7 +137,8 @@ export class LearningEngine {
     if(!this.hydrated){this.early.push(()=>this.finish(outcome));return null;}
     if(!this.match)return null;
     if(this.match.finished)return this.match.recap;
-    this.emit('MATCH_FINISHED','finish',{outcome});
+    this.match.outcome=outcome;this.emit('MATCH_FINISHED','finish',{outcome});
+    if(this.control){this.match.finished=true;return null;}
     const ids=recapConcepts(this.match.encountered,this.profile,this.now());
     const question=ids.map(id=>this.match.questions.find(d=>d.reliable&&d.conceptIds.includes(id)&&relationFor(d.conceptIds,'',d.query))).find(Boolean);
     const item=question?relationFor(question.conceptIds,'recap:'+this.match.id,question.query):null;
@@ -149,3 +150,4 @@ export class LearningEngine {
     this.persist();return this.match.recap;
   }
 }
+

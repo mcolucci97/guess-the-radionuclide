@@ -6,7 +6,7 @@ import {conceptLabel} from './content.js';
 function Feedback({intervention,result,lang}) {
  const t=learningText[lang],d=intervention.description,assessment=result||intervention.assessment;
  if(intervention.type==='questionQuality')return <><strong>{t[d.quality.informationValue]}</strong><p>{t.qualityHint}</p></>;
- if(intervention.item){const item=intervention.item;return <><p>{result?.correct?t.correct:t.review}</p>{result?.corrective?<p>{result.corrective[lang]}</p>:result?.showExplanation!==false&&<p>{item.options.find(o=>o.id===item.correctId)?.text[lang]}</p>}</>;}
+ if(intervention.item){const item=intervention.item;return <><p>{result?.correct?t.correct:t.review}</p>{result?.corrective?<p>{result.corrective[lang]}</p>:result?.showExplanation!==false&&<p>{item.explanation||item.options.find(o=>o.id===item.correctId)?.text[lang]}</p>}</>;}
  const id=assessment?.wronglyEliminated?.[0]||assessment?.missed?.[0];
  return <><p>{assessment?.correct?t.matching:t.review}</p>{id&&<p><b>{id}</b> · {propertyText(xe[id],d.query,lang)}<br/>{d.expectedIds.includes(id)?t.incompatible:t.compatible}</p>}
  {!id&&d.query&&<p>{formatQuery(d.query,lang)} → {d.answer?t.yes:t.no}</p>}</>;
@@ -26,11 +26,11 @@ export function LearningPanel({learning,lang}) {
    {p.type==='prediction'?<><p>{t.predictHint}</p><div className="learning-prediction" data-testid="prediction-cards">
     {d.candidateIds.map(id=><button key={id} aria-pressed={selected.includes(id)} onClick={()=>setSelected(s=>s.includes(id)?s.filter(x=>x!==id):[...s,id])}>{id}</button>)}
     </div><p>{selected.length} {t.selected}</p><button onClick={()=>learning.submit(selected)}>{t.submit}</button></>:
-    <div className="learning-options">{p.item.options.map(o=><button key={o.id} onClick={()=>learning.submit(o.id)}>{o.text[lang]}</button>)}</div>}
+    <div className="learning-options">{p.item.prompt&&<p>{p.item.prompt[lang]}</p>}{p.item.options.map(o=><button key={o.id} onClick={()=>learning.submit(o.id)}>{o.text[lang]}</button>)}</div>}
    <button className="learning-skip" onClick={learning.skip}>{t.skip}</button>
   </>}
  </section>}
- {learning.current&&lensAllowed(learning.current.query)&&<button className="learning-lens-toggle" aria-pressed={learning.lens} onClick={learning.toggleLens}>{learning.lens?t.hideLens:t.lens}</button>}
+ {!learning.engine.control&&learning.current&&lensAllowed(learning.current.query)&&<button className="learning-lens-toggle" aria-pressed={learning.lens} onClick={learning.toggleLens}>{learning.lens?t.hideLens:t.lens}</button>}
  </>;
 }
 export function LearningRecap({learning,lang}) {
@@ -38,6 +38,7 @@ export function LearningRecap({learning,lang}) {
  return <section className="learning-recap" data-testid="learning-recap"><h2>{t.recap}</h2>
  {recap.conceptIds.length?<ul>{recap.conceptIds.map(id=><li key={id}>{conceptLabel(id,lang)}</li>)}</ul>:<p>{t.emptyRecap}</p>}
  {recap.retrieval&&<details><summary>{t.optional}</summary>
-  {recap.submitted?<Feedback intervention={recap.retrieval} result={recap.result} lang={lang}/>:<><p>{conceptLabel(recap.retrieval.item.conceptIds[0],lang)}</p><div className="learning-options">{recap.retrieval.item.options.map(o=><button key={o.id} onClick={()=>learning.submitRecap(o.id)}>{o.text[lang]}</button>)}</div></>}
+  {recap.submitted?<Feedback intervention={recap.retrieval} result={recap.result} lang={lang}/>:<><p>{recap.retrieval.item.prompt?.[lang]||conceptLabel(recap.retrieval.item.conceptIds[0],lang)}</p><div className="learning-options">{recap.retrieval.item.options.map(o=><button key={o.id} onClick={()=>learning.submitRecap(o.id)}>{o.text[lang]}</button>)}</div></>}
  </details>}<p className="learning-local">{t.local}</p></section>;
 }
+

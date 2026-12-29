@@ -1,0 +1,486 @@
+{
+  "A": [
+    {
+      "id": "E40",
+      "text": "Scrivi fino a cinque contesti, fenomeni o applicazioni nei quali la radioattività può essere presente, importante o utilizzata.",
+      "choices": [],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E01",
+      "text": "Quale affermazione descrive meglio l’origine della radioattività?",
+      "choices": [
+        "Può esistere in natura oppure essere prodotta artificialmente.",
+        "Esiste solo nei materiali prodotti dall’uomo.",
+        "Esiste solo vicino a reattori o acceleratori.",
+        "I materiali naturali non possono essere radioattivi."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E03",
+      "text": "Carbonio-12 e carbonio-14 sono:",
+      "choices": [
+        "due isotopi dello stesso elemento: stesso numero di protoni, diverso numero di neutroni.",
+        "due elementi diversi perché hanno numero di massa diverso.",
+        "lo stesso nuclide con nomi diversi.",
+        "atomi che differiscono solo per il numero di elettroni."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E06",
+      "text": "Una persona esegue una normale radiografia diagnostica e nessun materiale radioattivo viene introdotto nel corpo. Quale descrizione è corretta?",
+      "choices": [
+        "È stata irradiata, ma questo non significa che sia stata contaminata da materiale radioattivo.",
+        "È stata contaminata perché i raggi X restano nel corpo.",
+        "È diventata un radionuclide per alcune ore.",
+        "Irradiazione e contaminazione indicano sempre lo stesso fenomeno."
+      ],
+      "why": "Qual è il motivo principale?",
+      "reasons": [
+        "L’irradiazione non implica trasferimento di materiale radioattivo.",
+        "La radiazione viene neutralizzata dall’aria.",
+        "Tutte le radiazioni mediche sono non ionizzanti."
+      ]
+    },
+    {
+      "id": "E11",
+      "text": "Sai soltanto che due sorgenti sono “radioattive”. Puoi stabilire quale comporta più rischio?",
+      "choices": [
+        "No: servono informazioni come attività/quantità, tipo ed energia della radiazione, distanza/tempo di esposizione e possibilità di incorporazione.",
+        "Sì: è sempre più pericolosa quella con emivita più lunga.",
+        "Sì: è sempre più pericolosa quella artificiale.",
+        "Sì: basta sapere quale ha il numero di massa maggiore."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E12",
+      "text": "Il tempo di dimezzamento di un radionuclide è:",
+      "choices": [
+        "il tempo in cui, in media, il numero di nuclei radioattivi (e quindi l’attività, a parità di condizioni) si riduce alla metà.",
+        "il tempo dopo il quale tutti i nuclei sono decaduti.",
+        "il tempo necessario affinché metà della radiazione rimanga intrappolata nel materiale.",
+        "un tempo scelto dall’operatore in base alla quantità di campione."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E14",
+      "text": "Dopo due emivite, quale frazione della quantità iniziale di un radionuclide rimane, in media?",
+      "choices": [
+        "1/4",
+        "1/2",
+        "1/3",
+        "zero"
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E18",
+      "text": "Una particella alfa è:",
+      "choices": [
+        "un nucleo di elio formato da due protoni e due neutroni.",
+        "un elettrone proveniente da un orbitale atomico.",
+        "un fotone gamma.",
+        "un positrone."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E23",
+      "text": "Un radionuclide decade β− e il nucleo figlio, inizialmente eccitato, emette poi un fotone γ. Quale frase è più corretta?",
+      "choices": [
+        "Il β− descrive la trasformazione nucleare; il γ può essere una radiazione successiva di de-eccitazione.",
+        "β− e γ sono necessariamente lo stesso modo di decadimento.",
+        "L’emissione γ dimostra che non è avvenuto alcun decadimento β−.",
+        "Un nucleo non può emettere più di un tipo di radiazione nella stessa catena di eventi."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E24",
+      "text": "Stai scegliendo un radionuclide per un tracciante PET. Quale proprietà è particolarmente rilevante?",
+      "choices": [
+        "Che sia un emettitore di positroni (β+), tra gli altri requisiti pratici e biologici.",
+        "Che emetta soltanto particelle alfa.",
+        "Che abbia necessariamente un’emivita di molti anni.",
+        "Che sia un elemento naturale."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E25",
+      "text": "Stai scegliendo un radionuclide per imaging SPECT. Quale caratteristica è tipicamente utile?",
+      "choices": [
+        "Emissione di fotoni gamma rilevabili con una gamma camera, insieme a caratteristiche energetiche e biologiche adatte.",
+        "Emissione esclusiva di particelle alfa molto energetiche.",
+        "Un’emivita necessariamente superiore a cento anni.",
+        "L’assenza completa di qualunque radiazione penetrante."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E27",
+      "text": "Quale distinzione descrive meglio diagnosi e terapia con radionuclidi?",
+      "choices": [
+        "Nell’imaging si vuole soprattutto rivelare il segnale del tracciante; nella terapia si vuole depositare energia nel bersaglio biologico.",
+        "Nella terapia non si usa mai radiazione ionizzante.",
+        "Nell’imaging si cerca sempre di distruggere le cellule marcate.",
+        "Sono esattamente la stessa procedura con nomi diversi."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E30",
+      "text": "Il radon presente in alcune abitazioni è un esempio di:",
+      "choices": [
+        "radioattività naturale che può avere rilevanza ambientale e sanitaria.",
+        "radioattività prodotta esclusivamente da centrali nucleari.",
+        "radiazione elettromagnetica non associata ad alcun radionuclide.",
+        "un gas stabile che diventa radioattivo solo entrando nei polmoni."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E33",
+      "text": "Quale elenco contiene soltanto esempi plausibili di uso o studio della radioattività?",
+      "choices": [
+        "Medicina nucleare, traccianti nella ricerca, datazione, alcuni controlli industriali e monitoraggio ambientale.",
+        "Solo bombe e centrali nucleari.",
+        "Wi-Fi, onde sonore e magneti permanenti.",
+        "Qualsiasi apparecchio elettrico acceso."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E10",
+      "text": "Due situazioni comuni: (1) un alimento viene trattato con un processo di irraggiamento autorizzato per ridurre microrganismi o insetti; (2) una persona resta per un po’ vicino a un paziente a cui è stato somministrato un radiofarmaco per una PET. Quale affermazione è corretta per la persona o per l’alimento che riceve soltanto la radiazione?",
+      "choices": [
+        "L’esposizione alla radiazione, da sola, non li rende radioattivi.",
+        "Diventano radioattivi perché assorbono e poi riemettono la radiazione ricevuta.",
+        "Diventano necessariamente contaminati da radionuclidi.",
+        "Rimangono radioattivi per almeno un’emivita della sorgente che li ha irradiati."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E38",
+      "text": "Un radionuclide X, che non hai mai visto nel gioco, emette β+ e ha un’emivita di circa 75 minuti. Quale applicazione è più coerente da considerare per prima, assumendo che anche chimica e biologia siano adatte?",
+      "choices": [
+        "PET.",
+        "Una terapia basata esclusivamente su emissione α.",
+        "Datazione di reperti di migliaia di anni.",
+        "Nessuna applicazione può essere collegata a queste proprietà."
+      ],
+      "why": null,
+      "reasons": []
+    }
+  ],
+  "B": [
+    {
+      "id": "E40",
+      "text": "Scrivi fino a cinque contesti, fenomeni o applicazioni nei quali la radioattività può essere presente, importante o utilizzata.",
+      "choices": [],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E02",
+      "text": "Quale situazione è compatibile con la radioattività naturale?",
+      "choices": [
+        "Nel corpo e negli alimenti può essere presente una piccola quantità di potassio-40 e dal suolo può provenire radon.",
+        "La radioattività compare solo dopo un incidente nucleare.",
+        "Una roccia naturale non può contenere radionuclidi.",
+        "Solo gli oggetti sottoposti a raggi X diventano radioattivi."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E04",
+      "text": "Uranio-235 e uranio-238 sono:",
+      "choices": [
+        "isotopi dello stesso elemento.",
+        "due elementi chimici diversi.",
+        "lo stesso isotopo in due stati energetici.",
+        "due atomi con lo stesso numero di neutroni e diverso numero di protoni."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E07",
+      "text": "Una goccia di soluzione contenente iodio-131 cade su un guanto e vi rimane. Come descriveresti la situazione?",
+      "choices": [
+        "Il guanto è contaminato da materiale radioattivo e può anche essere una sorgente di irradiazione.",
+        "Il guanto è soltanto irradiato: non contiene materiale radioattivo.",
+        "Il guanto ha accumulato “radiazione” ma non materia.",
+        "Non c’è alcun problema perché la radioattività esiste solo nei nuclei, non negli oggetti."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E16",
+      "text": "Un radionuclide ha un’emivita molto più lunga di un altro. Quale conclusione è corretta?",
+      "choices": [
+        "L’emivita da sola non basta per dire quale sia più pericoloso.",
+        "Quello con emivita più lunga è sempre più pericoloso.",
+        "Quello con emivita più corta è sempre innocuo.",
+        "Quello con emivita più lunga emette necessariamente particelle alfa."
+      ],
+      "why": "Perché?",
+      "reasons": [
+        "Perché il rischio dipende da più variabili oltre all’emivita.",
+        "Perché l’emivita non ha alcuna relazione con il decadimento.",
+        "Perché tutti i radionuclidi hanno la stessa attività."
+      ]
+    },
+    {
+      "id": "E13",
+      "text": "Un campione contiene inizialmente 1000 nuclei radioattivi di un certo radionuclide. Dopo un tempo pari a un’emivita, quanti nuclei radioattivi ci si aspetta rimangano, in media?",
+      "choices": [
+        "circa 500",
+        "circa 750",
+        "circa 250",
+        "zero"
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E15",
+      "text": "Due campioni contengono quantità diverse dello stesso radionuclide e si trovano nelle stesse condizioni ordinarie. Il loro tempo di dimezzamento:",
+      "choices": [
+        "è lo stesso: è una proprietà del radionuclide.",
+        "è maggiore nel campione che contiene più nuclei.",
+        "è minore nel campione più radioattivo.",
+        "dipende direttamente dal volume del contenitore."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E20",
+      "text": "Quale descrizione di base del decadimento β+ è corretta?",
+      "choices": [
+        "Nel nucleo un protone si trasforma in un neutrone e viene emesso un positrone.",
+        "Il nucleo emette un protone che viene poi chiamato positrone.",
+        "Il nucleo emette direttamente due fotoni da 511 keV senza produrre un positrone.",
+        "Un elettrone orbitale entra nel nucleo e viene emesso di nuovo con carica positiva."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E22",
+      "text": "Un fotone γ emesso da un nucleo è:",
+      "choices": [
+        "radiazione elettromagnetica di alta energia che può essere emessa quando il nucleo si de-eccita.",
+        "una particella formata da due protoni e due neutroni.",
+        "un positrone che ha perso la carica.",
+        "un elettrone orbitale."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E26",
+      "text": "Quale confronto è più corretto?",
+      "choices": [
+        "PET usa radionuclidi emettitori di positroni; SPECT usa tipicamente radionuclidi che forniscono fotoni gamma rilevabili.",
+        "PET e SPECT richiedono sempre esattamente lo stesso tipo di decadimento.",
+        "PET usa solo particelle alfa; SPECT solo β−.",
+        "PET e SPECT non usano radionuclidi."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E28",
+      "text": "Quale caratteristica è coerente con l’uso terapeutico di un radionuclide?",
+      "choices": [
+        "La possibilità di depositare una dose di radiazione ionizzante nel bersaglio biologico, insieme a proprietà fisiche e biologiche adatte.",
+        "L’assenza completa di qualunque emissione ionizzante.",
+        "Il fatto di essere necessariamente un emettitore di positroni per PET.",
+        "Un’emivita obbligatoriamente di migliaia di anni."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E29",
+      "text": "Due candidati hanno proprietà biologiche simili. Uno ha emivita di 90 minuti, l’altro di 90 anni. Per un esame diagnostico che dura alcune ore, quale conclusione è più ragionevole?",
+      "choices": [
+        "Il candidato da 90 minuti potrebbe essere più compatibile con la scala temporale dell’esame, se le altre proprietà sono adatte.",
+        "Quello da 90 anni è sempre migliore perché dura di più.",
+        "Sono equivalenti perché l’emivita non influisce sulla pianificazione.",
+        "Quello da 90 minuti è sicuramente terapeutico e non può essere diagnostico."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E31",
+      "text": "Perché il carbonio-14 è utile nella datazione di materiali organici?",
+      "choices": [
+        "Perché è un radionuclide incorporato nel ciclo del carbonio e la sua diminuzione nel tempo può fornire informazione temporale.",
+        "Perché trasforma qualsiasi reperto in uranio.",
+        "Perché la sua quantità aumenta indefinitamente dopo la morte.",
+        "Perché non è radioattivo finché non viene misurato."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E35",
+      "text": "Quale frase descrive meglio il rapporto tra radioattività e tecnologia nucleare?",
+      "choices": [
+        "La tecnologia nucleare è uno dei contesti in cui la radioattività è rilevante, ma il fenomeno esiste anche in natura, medicina, ambiente e ricerca.",
+        "Radioattività e produzione di energia nucleare sono sinonimi.",
+        "La radioattività compare soltanto quando l’uomo divide un nucleo.",
+        "La radioattività naturale è una contraddizione."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E34",
+      "text": "Le interazioni dei raggi cosmici con l’atmosfera possono:",
+      "choices": [
+        "produrre radionuclidi cosmogenici, come il carbonio-14.",
+        "rendere impossibile qualunque radioattività naturale.",
+        "produrre soltanto elementi stabili.",
+        "avvenire solo vicino a un reattore nucleare."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E39",
+      "text": "Un radionuclide Y emette fotoni γ adatti alla rivelazione, non emette positroni e ha un’emivita di alcune ore. Quale applicazione diagnostica è, tra queste, più coerente?",
+      "choices": [
+        "SPECT.",
+        "PET basata su annichilazione di positroni.",
+        "Una terapia alfa perché ogni fotone gamma è una particella alfa.",
+        "Datazione geologica di miliardi di anni."
+      ],
+      "why": null,
+      "reasons": []
+    }
+  ],
+  "D": [
+    {
+      "id": "E05",
+      "text": "Quale descrizione è più vicina al significato fisico di “nucleo radioattivo”?",
+      "choices": [
+        "Un nucleo instabile che può trasformarsi spontaneamente emettendo radiazione e/o particelle.",
+        "Un atomo con troppi elettroni negli orbitali esterni.",
+        "Un materiale che ha assorbito abbastanza radiazione da immagazzinarla.",
+        "Un elemento che si trova necessariamente in una centrale nucleare."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E08",
+      "text": "Dopo una normale radiografia con raggi X, il paziente:",
+      "choices": [
+        "non diventa normalmente radioattivo per il solo fatto di essere stato irradiato.",
+        "continua a emettere raggi X finché la dose non “esce” dal corpo.",
+        "rimane sempre radioattivo per almeno un’emivita.",
+        "diventa contaminato anche se nessun materiale radioattivo è stato somministrato."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E09",
+      "text": "Quale frase distingue meglio “radiazione” da “materiale radioattivo”?",
+      "choices": [
+        "La radiazione trasporta energia; un materiale radioattivo contiene nuclei instabili che possono emetterla.",
+        "Sono due parole perfettamente intercambiabili.",
+        "La radiazione è una sostanza che si accumula nei materiali.",
+        "Il materiale radioattivo esiste solo mentre sta emettendo un fotone."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E17",
+      "text": "Per un radionuclide diagnostico, quale criterio sull’emivita è generalmente più sensato?",
+      "choices": [
+        "Deve essere abbastanza lunga per preparazione/esame, ma non inutilmente lunga rispetto alla procedura.",
+        "Deve essere sempre la più lunga possibile.",
+        "Deve essere sempre inferiore a un minuto.",
+        "L’emivita non ha mai importanza in medicina nucleare."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E19",
+      "text": "Quale descrizione di base del decadimento β− è corretta?",
+      "choices": [
+        "Nel nucleo un neutrone si trasforma in un protone e viene emesso un elettrone β−.",
+        "Il nucleo espelle semplicemente uno degli elettroni che già orbitavano attorno all’atomo.",
+        "Due protoni e due neutroni vengono emessi insieme.",
+        "Un protone viene emesso dal nucleo e diventa un elettrone fuori dall’atomo."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E21",
+      "text": "Quale descrizione di base della cattura elettronica (EC) è corretta?",
+      "choices": [
+        "Il nucleo cattura un elettrone atomico; nel nucleo un protone viene convertito in un neutrone.",
+        "È semplicemente un altro nome per l’emissione β−.",
+        "Un detector cattura un fotone gamma proveniente dall’atomo.",
+        "Un elettrone viene catturato dalla nube elettronica senza alcun cambiamento nel nucleo."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E32",
+      "text": "Quale affermazione sul potassio-40 (K-40) è corretta?",
+      "choices": [
+        "È un radionuclide naturale presente anche nel corpo umano perché il potassio fa parte della normale composizione biologica.",
+        "Può esistere solo come contaminante proveniente da incidenti nucleari.",
+        "È prodotto dal corpo quando riceve una radiografia.",
+        "La sua presenza dimostra che il corpo umano è pericolosamente contaminato."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E38",
+      "text": "Un radionuclide X, che non hai mai visto nel gioco, emette β+ e ha un’emivita di circa 75 minuti. Quale applicazione è più coerente da considerare per prima, assumendo che anche chimica e biologia siano adatte?",
+      "choices": [
+        "PET.",
+        "Una terapia basata esclusivamente su emissione α.",
+        "Datazione di reperti di migliaia di anni.",
+        "Nessuna applicazione può essere collegata a queste proprietà."
+      ],
+      "why": null,
+      "reasons": []
+    }
+  ]
+}

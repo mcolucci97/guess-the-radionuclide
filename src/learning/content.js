@@ -116,6 +116,15 @@ export const relations = {
 export function relationFor(conceptIds, actionId='', query=null) {
   // These relations are prompted only by a concrete, relevant property question.
   // Asking that property alone never supplies evidence of the related mechanism.
+  if(conceptIds.includes('half_life.quantitative')||conceptIds.includes('nuclide.N')){
+    const seed=[...actionId].reduce((n,c)=>n+c.charCodeAt(0),0),time=conceptIds.includes('half_life.quantitative');
+    const k=2+seed%4,z=12+seed%35,a=2*z+1+seed%7;
+    const prompt=time?tri('Dopo'+' '+k+' emivite, quale frazione resta in media senza nuovi apporti?',`After ${k} half-lives, what fraction remains on average with no replenishment?`,`Après ${k} périodes, quelle fraction reste en moyenne sans apport ?`):tri(`A = ${a}, Z = ${z}. Quanti neutroni?`,`A = ${a}, Z = ${z}. How many neutrons?`,`A = ${a}, Z = ${z}. Combien de neutrons ?`);
+    const labels=time?[`1/${2**k}`,`1/${2**(k+1)}`,`1/${2**(k-1)}`]:[a-z,z,a+z];
+    const opts=labels.map((v,i)=>option('calc'+i,tri(String(v),String(v),String(v))));
+    const shift=seed%3;
+    return {kind:'relation',prompt,conceptIds:[time?'half_life.quantitative':'nuclide.N'],correctId:'calc0',options:opts.slice(shift).concat(opts.slice(0,shift)),explanation:time?`2⁻ᵏ = 1 / 2^${k} = ${labels[0]}`:`N = A − Z = ${a} − ${z} = ${a-z}`};
+  }
   const contextual=query?.property==='Z'?'nuclide.element_vs_isotope':
     ['industry.sterilisation','industry.radiography'].includes(query?.conceptId)?'radioactivity.irradiation_vs_contamination':null;
   const conceptId=contextual||conceptIds.find(id=>relations[id]); if(!conceptId)return null;
@@ -124,3 +133,4 @@ export function relationFor(conceptIds, actionId='', query=null) {
   const offset=[...actionId].reduce((n,c)=>n+c.charCodeAt(0),0)%options.length;
   return {kind:'relation',conceptIds:[conceptId],options:[...options.slice(offset),...options.slice(0,offset)],correctId};
 }
+

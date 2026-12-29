@@ -917,10 +917,10 @@ function Pt({ lang: e, context: t, close: n }) {
     ],
   });
 }
-function Ft() {
+function Ft({pilot,onPost}={}) {
   const initialParams=new URL(location.href).searchParams;
-  const studyId=initialParams.get('study');
-  const learning=useLearning();
+  const studyId=!pilot&&initialParams.get('study');
+  const learning=useLearning(pilot);
   const [researchActive,setResearchActive]=_.useState(false);
   const [levelSelected,setLevelSelected]=_.useState(false);
   const localTurnStart=_.useRef([]);
@@ -933,7 +933,7 @@ function Ft() {
   let [e, t] = (0, _.useState)(`it`),
     n = gt[e],
     r = _t[e],
-    [i, a] = (0, _.useState)(studyId ? 'research' : initialParams.has('room') ? 'online' : 'home'),
+    [i, a] = (0, _.useState)(pilot?'pilot':studyId ? 'research' : initialParams.has('room') ? 'online' : 'home'),
     [o, s] = (0, _.useState)({
       mode: `soloEasy`,
       audience: `adult`,
@@ -1023,6 +1023,8 @@ function Ft() {
     }),
       ke(!0));
   }
+  const launched=_.useRef(false);
+  _.useEffect(()=>{if(pilot&&!launched.current){launched.current=true;Ye();}},[]);
   function Ye() {
     setGuessCandidate(null);
     if(o.mode === 'online'){a('online');return;}
@@ -1277,7 +1279,7 @@ function Ft() {
         className: `sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur`,
         children: [
           (0, j.jsxs)(`button`, {
-            onClick: () => a(`home`),
+            disabled:!!pilot,onClick: () => a(`home`),
             className: `flex items-center gap-3`,
             children: [
               (0, j.jsx)(ie, { className: `h-7 w-7 text-[#ff704e]` }),
@@ -1297,7 +1299,7 @@ function Ft() {
                   `button`,
                   {
                     onClick: () => {setPendingQuery(null);t(n);},
-                    disabled: questionBusy || i==="game" && y!=="ask",
+                    disabled: !!pilot || questionBusy || i==="game" && y!=="ask",
                     "aria-label": ({it:"Italiano",en:"English",fr:"Français"})[n],
                     className: `rounded-lg px-2 py-1 text-xs font-bold uppercase ${e === n ? `bg-slate-900 text-white` : `bg-slate-100`}`,
                     children: n,
@@ -1489,13 +1491,13 @@ function Ft() {
           children:
             y === `end`
               ? (0, j.jsx)(It, {
-                  t: n,
+                  t: pilot?{...n,newGame:'Continua al questionario'}:n,
                   lang: e,
                   winner: he,
                   p1: f,
                   p2: m,
                   showDetail: ye,
-                  restart: () => a(`setup`),
+                  restart: pilot?onPost:() => a(`setup`),
                 })
               : (0, j.jsxs)(j.Fragment, {
                   children: [
@@ -2168,7 +2170,7 @@ function Ft() {
             }),
             (0, j.jsx)(`p`, {
               className: `mt-2 text-slate-700`,
-              children: A.story[e],
+              children: story(A,e,o.level)+(o.level==='scientist'?' '+compareClock(A,be,e):''),
             }),
             ((o.audience === `adult` && legacyLevel(o.level) !== `base`) ||
               (o.audience === `child` && legacyLevel(o.level) === `expert`)) &&
@@ -2418,8 +2420,12 @@ function It({
     ],
   });
 }
+import {story,compareClock} from './learning/stories.js';
+const Pilot=_.lazy(()=>import('./research/Pilot.js'));
+function Root(){return new URL(location.href).searchParams.has('pilot')?j.jsx(_.Suspense,{fallback:'Caricamento…',children:j.jsx(Pilot,{Game:Ft})}):j.jsx(Ft,{})}
 (0, v.createRoot)(document.getElementById(`root`)).render(
-  (0, j.jsx)(_.StrictMode, { children: (0, j.jsx)(Ft, {}) }),
+  (0, j.jsx)(_.StrictMode, { children: (0,j.jsx)(Root,{}) }),
 );
 
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+

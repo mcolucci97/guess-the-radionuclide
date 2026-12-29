@@ -3,8 +3,8 @@ import {LearningEngine} from './engine.js';
 import {localId} from './playerModel.js';
 let sharedEngine;
 export const browserLearningEngine = () => sharedEngine ||= new LearningEngine();
-export function useLearning() {
-  const engine=browserLearningEngine(), [,refresh]=useState(0), [panel,setPanel]=useState(null), [lens,setLens]=useState(false), [recap,setRecap]=useState(null);
+export function useLearning(custom) {
+  const engine=custom||browserLearningEngine(), [,refresh]=useState(0), [panel,setPanel]=useState(null), [lens,setLens]=useState(false), [recap,setRecap]=useState(null);
   const current=useRef(null), continuation=useRef(null), continuationStage=useRef(null), mounted=useRef(true);
   const complete=()=>{const fn=continuation.current;continuation.current=null;continuationStage.current=null;fn?.();};
   useEffect(()=>{mounted.current=true;engine.ready.then(()=>{if(mounted.current)refresh(n=>n+1);});return()=>{mounted.current=false;complete();};},[engine]);
@@ -48,3 +48,4 @@ export function useLearning() {
   return {engine,start,prepare,observe,review,submit,skip,finish,verbal,markAssisted,toggleLens,lens,panel,recap,submitRecap,
     current:current.current,ready:engine.hydrated,active:!!continuation.current};
 }
+
