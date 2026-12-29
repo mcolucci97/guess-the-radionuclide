@@ -10,12 +10,16 @@ export function Invite({lang}){
  const t=text(lang);
  const [open,set]=useState(()=>{try{return !sessionStorage.getItem('rn-demo-seen')}catch{return true}});
  function close(){remember();set(false)}
+ const [live,setLive]=useState(false);
+ useEffect(()=>{let mounted=true;fetch('./pilot-config.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{if(mounted&&c.enabled===true&&c.version==='rrci-it-1.0'&&/^https:\/\//.test(c.endpoint))setLive(true)}).catch(()=>{});return()=>{mounted=false}},[]);
  const label=t('Partecipa alla ricerca','Take part in research','Participer à la recherche');
- if(!open)return btn(label+' · Demo',()=>set(true),false,true);
- return h('aside',{style:box,lang},h('small',null,'DEMO · '+t('Iscrizioni chiuse','Enrolment closed','Inscriptions fermées')),
+ if(!open)return btn(label+(live?' · RRCI':' · Demo'),()=>set(true),false,true);
+ return h('aside',{style:box,lang},h('small',null,live?'RRCI 1.0 · IT · 18+':'DEMO · '+t('Iscrizioni chiuse','Enrolment closed','Inscriptions fermées')),
  h('h2',{style:{fontSize:21,fontWeight:800}},label),
- h('p',null,t('Il gioco aiuta a capire la radioattività? Prova il percorso dello studio senza iscriverti. Nessuna risposta viene inviata.','Does the game help you understand radioactivity? Try the study without enrolling. No answers are sent.','Le jeu aide-t-il à comprendre la radioactivité ? Essayez le parcours sans inscription. Aucune réponse ne sera envoyée.')),
- btn(t('Scopri lo studio','Explore the study','Découvrir l’étude'),()=>{remember();location.assign('?demo='+lang)}),
+ live&&h('div',null,h('p',null,t('Studio volontario in italiano per adulti con codice. Leggi l’informativa prima di decidere.','Voluntary study in Italian for adults with a code. Read the information before deciding.','Étude volontaire en italien pour adultes munis d’un code. Consultez la notice avant de décider.')),
+ btn(t('Accedi con il codice','Enter with code','Accéder avec le code'),()=>{remember();location.assign('?pilot=rrci-it-1')})),
+ !live&&h('p',null,t('Il gioco aiuta a capire la radioattività? Prova il percorso dello studio senza iscriverti. Nessuna risposta viene inviata.','Does the game help you understand radioactivity? Try the study without enrolling. No answers are sent.','Le jeu aide-t-il à comprendre la radioactivité ? Essayez le parcours sans inscription. Aucune réponse ne sera envoyée.')),
+ btn(t('Prova la demo breve','Short demo','Démo courte'),()=>{remember();location.assign('?demo='+lang)}),
  btn(t('Continua senza partecipare','Continue without participating','Continuer sans participer'),close,false,true));
 }
 export function Demo({Game,lang}){

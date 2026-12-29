@@ -1,0 +1,186 @@
+{
+  "reserve": [
+    {
+      "id": "E24",
+      "text": "Stai scegliendo un radionuclide per un tracciante PET. Quale proprietà è particolarmente rilevante?",
+      "choices": [
+        "Che sia un emettitore di positroni (β+), tra gli altri requisiti pratici e biologici.",
+        "Che emetta soltanto particelle alfa.",
+        "Che abbia necessariamente un’emivita di molti anni.",
+        "Che sia un elemento naturale."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E26",
+      "text": "Quale abbinamento descrive le tecniche convenzionali?",
+      "choices": [
+        "PET con emettitori β⁺, SPECT con fotoni singoli.",
+        "PET e SPECT con la sola cattura elettronica senza fotoni.",
+        "PET con emettitori α, SPECT con soli elettroni β⁻.",
+        "PET con fotoni singoli, SPECT con coincidenze di annichilazione."
+      ],
+      "why": null,
+      "reasons": []
+    }
+  ],
+  "scientist": [
+    {
+      "id": "S01",
+      "text": "Per ²³⁵U (Z = 92), quanti neutroni contiene il nucleo?",
+      "choices": [
+        "143",
+        "92",
+        "235",
+        "327"
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "S02",
+      "text": "Due nuclidi hanno lo stesso Z ma valori diversi di A. Sono:",
+      "choices": [
+        "isotopi dello stesso elemento.",
+        "isobari dello stesso nuclide.",
+        "necessariamente isotoni.",
+        "due elementi diversi per definizione."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "S03",
+      "text": "In un decadimento α, come cambiano A e Z del nucleo padre?",
+      "choices": [
+        "A diminuisce di 4 e Z di 2.",
+        "A resta costante e Z aumenta di 1.",
+        "A resta costante e Z diminuisce di 1.",
+        "A diminuisce di 1 e Z resta costante."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "S04",
+      "text": "Nel decadimento β− di un nucleo, ignorando l’eventuale de-eccitazione successiva:",
+      "choices": [
+        "A resta costante e Z aumenta di 1.",
+        "A resta costante e Z diminuisce di 1.",
+        "A diminuisce di 4 e Z di 2.",
+        "A e Z restano sempre invariati."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "S05",
+      "text": "Nel decadimento β+ di un nucleo:",
+      "choices": [
+        "A resta costante e Z diminuisce di 1.",
+        "A resta costante e Z aumenta di 1.",
+        "A diminuisce di 4 e Z di 2.",
+        "A aumenta di 1 e Z resta costante."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "S06",
+      "text": "Nella cattura elettronica (EC), quale variazione di A e Z avviene nel nucleo?",
+      "choices": [
+        "A resta costante e Z diminuisce di 1.",
+        "A resta costante e Z aumenta di 1.",
+        "A diminuisce di 4 e Z di 2.",
+        "A e Z aumentano entrambi di 1."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "S07",
+      "text": "Un nucleo eccitato emette un fotone γ senza altre trasformazioni concomitanti. Che cosa accade ad A e Z?",
+      "choices": [
+        "Restano invariati.",
+        "A diminuisce di 1 e Z resta invariato.",
+        "A resta invariato e Z aumenta di 1.",
+        "A diminuisce di 4 e Z di 2."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "S08",
+      "text": "Un radionuclide ha T½ = 6 h. Se inizialmente ci sono N₀ nuclei radioattivi, quale frazione resta dopo 18 h, in media?",
+      "choices": [
+        "1/8",
+        "1/3",
+        "1/6",
+        "3/4"
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "S09",
+      "text": "X e Y hanno lo stesso numero iniziale di nuclei. Il tempo di dimezzamento di X è dieci volte quello di Y. Quanto vale Aₓ/Aᵧ all’inizio?",
+      "choices": [
+        "0,1",
+        "1",
+        "10",
+        "0,01"
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "E23",
+      "text": "Un radionuclide decade β− e il nucleo figlio, inizialmente eccitato, emette poi un fotone γ. Quale frase è più corretta?",
+      "choices": [
+        "Il β− descrive la trasformazione nucleare; il γ può essere una radiazione successiva di de-eccitazione.",
+        "β− e γ sono necessariamente lo stesso modo di decadimento.",
+        "L’emissione γ dimostra che non è avvenuto alcun decadimento β−.",
+        "Un nucleo non può emettere più di un tipo di radiazione nella stessa catena di eventi."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "S11",
+      "text": "Quale processo genera la coppia di fotoni usata per una coincidenza vera nella PET convenzionale?",
+      "choices": [
+        "Annichilazione di un positrone con un elettrone.",
+        "Cascata di due transizioni γ nel nucleo figlio.",
+        "Emissione simultanea di due raggi X di riassetto atomico.",
+        "Frenamento del positrone in due collisioni successive."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "S12",
+      "text": "In terapia radionuclidica, come si confrontano tipicamente le particelle α con le β⁻ nei tessuti?",
+      "choices": [
+        "LET maggiore e percorso più corto.",
+        "LET minore e percorso più corto.",
+        "LET maggiore e percorso più lungo.",
+        "LET minore e percorso più lungo."
+      ],
+      "why": null,
+      "reasons": []
+    },
+    {
+      "id": "S13",
+      "text": "Un bersaglio stabile irradiato con neutroni diventa radioattivo senza deposito di materiale estraneo. Quale processo lo spiega?",
+      "choices": [
+        "Una reazione nucleare ha prodotto nuclei instabili.",
+        "Gli elettroni ionizzati hanno reso instabili i nuclei.",
+        "La radiazione incidente è rimasta immagazzinata negli orbitali.",
+        "Il riscaldamento ha modificato il numero di protoni."
+      ],
+      "why": null,
+      "reasons": []
+    }
+  ]
+}

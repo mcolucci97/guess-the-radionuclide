@@ -1,1 +1,242 @@
-{"E01": [0, null, false], "E02": [0, null, false], "E03": [0, null, false], "E04": [0, null, false], "E05": [0, null, false], "E06": [0, 0, false], "E07": [0, null, false], "E08": [0, null, false], "E09": [0, null, false], "E10": [0, null, true], "E11": [0, null, false], "E12": [0, null, false], "E13": [0, null, false], "E14": [0, null, false], "E15": [0, null, false], "E16": [0, 0, false], "E17": [0, null, true], "E18": [0, null, false], "E19": [0, null, false], "E20": [0, null, false], "E21": [0, null, false], "E22": [0, null, false], "E23": [0, null, true], "E24": [0, null, true], "E25": [0, null, true], "E26": [0, null, false], "E27": [0, null, false], "E28": [0, null, false], "E29": [0, null, true], "E30": [0, null, false], "E31": [0, null, false], "E32": [0, null, false], "E33": [0, null, false], "E34": [0, null, false], "E35": [0, null, false], "E38": [0, null, true], "E39": [0, null, true], "E40": [null, null, false]}
+{
+  "E01": [
+    0,
+    null,
+    false
+  ],
+  "E02": [
+    0,
+    null,
+    false
+  ],
+  "E03": [
+    0,
+    null,
+    false
+  ],
+  "E04": [
+    0,
+    null,
+    false
+  ],
+  "E05": [
+    0,
+    null,
+    false
+  ],
+  "E07": [
+    0,
+    null,
+    false
+  ],
+  "E08": [
+    0,
+    null,
+    false
+  ],
+  "E09": [
+    0,
+    null,
+    false
+  ],
+  "E11": [
+    0,
+    null,
+    false
+  ],
+  "E12": [
+    0,
+    null,
+    false
+  ],
+  "E13": [
+    0,
+    null,
+    false
+  ],
+  "E14": [
+    0,
+    null,
+    false
+  ],
+  "E15": [
+    0,
+    null,
+    false
+  ],
+  "E16": [
+    0,
+    0,
+    false
+  ],
+  "E17": [
+    0,
+    null,
+    false
+  ],
+  "E18": [
+    0,
+    null,
+    false
+  ],
+  "E19": [
+    0,
+    null,
+    false
+  ],
+  "E20": [
+    0,
+    null,
+    false
+  ],
+  "E21": [
+    0,
+    null,
+    false
+  ],
+  "E22": [
+    0,
+    null,
+    false
+  ],
+  "E23": [
+    0,
+    null,
+    false
+  ],
+  "E24": [
+    0,
+    null,
+    false
+  ],
+  "E25": [
+    0,
+    null,
+    true
+  ],
+  "E26": [
+    0,
+    null,
+    false
+  ],
+  "E27": [
+    0,
+    null,
+    false
+  ],
+  "E28": [
+    0,
+    null,
+    false
+  ],
+  "E29": [
+    0,
+    null,
+    true
+  ],
+  "E30": [
+    0,
+    null,
+    false
+  ],
+  "E31": [
+    0,
+    null,
+    false
+  ],
+  "E32": [
+    0,
+    null,
+    false
+  ],
+  "E33": [
+    0,
+    null,
+    false
+  ],
+  "E34": [
+    0,
+    null,
+    false
+  ],
+  "E35": [
+    0,
+    null,
+    false
+  ],
+  "E38": [
+    0,
+    null,
+    true
+  ],
+  "E39": [
+    0,
+    null,
+    true
+  ],
+  "E40": [
+    null,
+    null,
+    false
+  ],
+  "S01": [
+    0,
+    null,
+    false
+  ],
+  "S02": [
+    0,
+    null,
+    false
+  ],
+  "S03": [
+    0,
+    null,
+    false
+  ],
+  "S04": [
+    0,
+    null,
+    false
+  ],
+  "S05": [
+    0,
+    null,
+    false
+  ],
+  "S06": [
+    0,
+    null,
+    false
+  ],
+  "S07": [
+    0,
+    null,
+    false
+  ],
+  "S08": [
+    0,
+    null,
+    false
+  ],
+  "S09": [
+    0,
+    null,
+    false
+  ],
+  "S11": [
+    0,
+    null,
+    false
+  ],
+  "S12": [
+    0,
+    null,
+    false
+  ],
+  "S13": [
+    0,
+    null,
+    false
+  ]
+}

@@ -1,0 +1,52 @@
+id,recommendation,destination
+E01,retain,A
+E02,major revision,B
+E03,retain,A
+E04,retain,B
+E05,retain,D
+E06,major revision,removed
+E07,minor revision,B
+E08,retain,D
+E09,retain,A
+E10,remove,removed
+E11,minor revision,A
+E12,minor revision,A
+E13,retain,B
+E14,retain,A
+E15,minor revision,B
+E16,retain,D
+E17,minor revision,D
+E18,minor revision,A
+E19,retain,D
+E20,retain,B
+E21,retain,D
+E22,retain,B
+E23,minor revision,scientist
+E24,retain,reserve
+E25,minor revision,A
+E26,minor revision,reserve
+E27,minor revision,A
+E28,major revision,B
+E29,major revision,B
+E30,retain,A
+E31,major revision,B
+E32,minor revision,D
+E33,major revision,A
+E34,major revision,B
+E35,minor revision,D
+E38,minor revision,A
+E39,minor revision,B
+E40,retain,A+B
+S01,retain,scientist
+S02,retain,scientist
+S03,retain,scientist
+S04,retain,scientist
+S05,retain,scientist
+S06,retain,scientist
+S07,retain,scientist
+S08,retain,scientist
+S09,minor revision,scientist
+S10,remove,removed
+S11,minor revision,scientist
+S12,minor revision,scientist
+S13,minor revision,scientist

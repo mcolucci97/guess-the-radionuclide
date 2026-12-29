@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import worker from './worker.js';
 const db=new DatabaseSync(process.argv[2]||':memory:');db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
-const env={ORIGIN:'https://test.invalid',ACTIVE:'true',STUDY:'synthetic',VERSION:'test',INFO:'Demo',DB:{prepare(q){const stmt=db.prepare(q);return {bind(...v){return {first:()=>stmt.get(...v),run:()=>stmt.run(...v)}}}}}};
+const env={ORIGIN:'https://test.invalid',ACTIVE:'true',STUDY:'synthetic',VERSION:'rrci-it-1.0',INFO:'Demo',DB:{prepare(q){const stmt=db.prepare(q);return {bind(...v){return {first:()=>stmt.get(...v),run:()=>stmt.run(...v)}}}}}};
 let code;
 async function call(op,data,ok=true){
  const res=await worker.fetch(new Request(env.ORIGIN,{method:'POST',headers:{Origin:env.ORIGIN},body:JSON.stringify({study:env.STUDY,code,op,data,version:env.VERSION})}),env);

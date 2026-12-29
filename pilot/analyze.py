@@ -2,6 +2,7 @@
 import csv,sqlite3,json,sys,statistics as st,math,random
 from pathlib import Path
 src,study,version,destination=sys.argv[1:]
+if version!='rrci-it-1.0':raise ValueError('Versione incompatibile con questa chiave')
 out=Path(destination);out.mkdir(exist_ok=False,parents=True)
 db=sqlite3.connect(Path(src).resolve().as_uri()+'?mode=ro',uri=True);db.row_factory=sqlite3.Row
 keys=json.loads(Path(__file__).with_name('keys.json').read_text())
@@ -12,7 +13,7 @@ def write(name,rows):
 participants=[];items=[];events=[];breadth=[]
 for r in db.execute('SELECT pid,arm,sequence,phase,created,updated,pre,game,post,delayed,post_at FROM pilot WHERE study=? AND version=? ORDER BY pid',(study,version)):
  base=dict(study=study,version=version,pid=r['pid'],arm=r['arm'],sequence=r['sequence'])
- p=dict(base,phase=r['phase'])
+ p=dict(base,phase=r['phase'],consent_utc_ms=r['created'],post_utc_ms=r['post_at'])
  for phase in ['pre','post','delayed']:
   scores={'core':[],'transfer':[]}
   for x in json.loads(r[phase] or '[]'):
@@ -33,6 +34,13 @@ for r in db.execute('SELECT pid,arm,sequence,phase,created,updated,pre,game,post
  participants.append(p)
 write('participants',participants);write('items',items);write('events',events)
 if breadth:(out/'restricted_breadth.json').write_text(json.dumps(breadth,ensure_ascii=False))
+by_sequence=[]
+for seq in ('AB','BA'):
+ for arm in ('learning','control'):
+  for outcome in ('pre_core','post_core','change_core','change_transfer','delayed_core'):
+   vals=[p[outcome] for p in participants if p['sequence']==seq and p['arm']==arm and p[outcome] is not None]
+   by_sequence.append(dict(sequence=seq,arm=arm,outcome=outcome,n=len(vals),mean=st.mean(vals) if vals else None))
+write('by_sequence',by_sequence)
 summary=[];rng=random.Random(137)
 for g in ['core','transfer']:
  groups=[]

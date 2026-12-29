@@ -1,0 +1,8 @@
+name = "guess-rn-study"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+[vars]
+ACTIVE = "false"
+STUDY = "rrci-it-1"
+VERSION = "rrci-it-1.0"
+ORIGIN = "https://mcolucci97.github.io"

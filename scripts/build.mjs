@@ -8,7 +8,10 @@ const firebaseConfig=process.env.RN_FIREBASE_CONFIG||await fs.readFile('firebase
 if(firebaseConfig)await fs.writeFile('dist/firebase-config.json',JSON.stringify(JSON.parse(firebaseConfig)));
 const researchConfig=process.env.RN_RESEARCH_CONFIG||await fs.readFile('research-config.json','utf8').catch(()=>null);
 if(researchConfig){const parsed=JSON.parse(researchConfig);if(parsed?.enabled!==false&&parsed?.endpoint)await fs.writeFile('dist/research-config.json',JSON.stringify({enabled:true,endpoint:String(parsed.endpoint).replace(/\/$/, '')}));}
-if(process.env.RN_PILOT_CONFIG){const {enabled,endpoint}=JSON.parse(process.env.RN_PILOT_CONFIG);if(enabled===true&&new URL(endpoint).protocol==='https:')await fs.writeFile('dist/pilot-config.json',JSON.stringify({enabled,endpoint}));}
+const cfg=JSON.parse(process.env.RN_PILOT_CONFIG||await fs.readFile('pilot-public.json','utf8'));
+const enabled=cfg.enabled===true;
+if(enabled){const url=new URL(cfg.endpoint);if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)throw Error('Invalid public pilot URL');}
+await fs.writeFile('dist/pilot-config.json',JSON.stringify({enabled,endpoint:enabled?cfg.endpoint:'',version:'rrci-it-1.0'}));
 await fs.copyFile('src/style.css','dist/style.css');await fs.copyFile('src/upgrade.css','dist/upgrade.css');
 for(const name of ['tutorial','logos'])await fs.cp(name,'dist/'+name,{recursive:true});
 await fs.copyFile('src/tutorial/Tutorial.css','dist/tutorial/v3/tutorial.css');
